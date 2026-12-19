@@ -1,0 +1,101 @@
+# Builds and publishes bhattsound.com on GitHub Pages.
+#
+# Runs:
+#   - on every push to main (any change to the site goes live in about a minute)
+#   - every 6 hours, to pick up new Instagram posts (see scripts/instagram-feed.mjs and README, "Instagram feed")
+#   - by hand: Actions tab -> "Build and deploy site" -> Run workflow
+#
+# The Instagram step only runs once the repository secret IG_ACCESS_TOKEN exists. If it fails
+# (for example an expired token) the run is marked failed so GitHub emails the owner, but the
+# site is still deployed with the last posts it fetched.
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_TOKEN_KEY: ${{ secrets.IG_TOKEN_KEY }}
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        if: env.IG_ACCESS_TOKEN != ''
+        with:
+          node-version: 20
+
+      - name: Fetch latest Instagram posts
+        if: env.IG_ACCESS_TOKEN != ''
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund sharp@0.34
+          node scripts/instagram-feed.mjs
+
+      - name: Commit new posts
+        id: commit
+        if: env.IG_ACCESS_TOKEN != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A instagram .github
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Update Instagram feed"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+
+  deploy:
+    needs: instagram
+    # deploy on pushes and manual runs, and on scheduled runs only when there were new posts
+    if: ${{ always() && (github.event_name != 'schedule' || needs.instagram.outputs.changed == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          git ls-files -z | grep -zvE '^(\.github/|scripts/|README\.md$|\.gitignore$)' | xargs -0 cp --parents -t _site
+          ls -la _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
