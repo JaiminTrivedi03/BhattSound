@@ -49,6 +49,7 @@ The site is hosted on **GitHub Pages** at **bhattsound.com**, and published by G
 - every push to `main` goes live in about a minute;
 - every 6 hours it checks Instagram for new posts and republishes if there are any;
 - it can be run by hand: Actions tab → **Build and deploy site** → **Run workflow**.
+- if `PREVIEW_BRANCH` is set at the top of `.github/workflows/site.yml`, that branch is also published at **bhattsound.com/preview/** for review (hidden from search engines). After pushing to the preview branch, run the workflow by hand so the preview updates. Set it to `''` to switch the preview off.
 
 Repository settings this needs (set once): Settings → Pages → Source **GitHub Actions**, custom domain `bhattsound.com`, **Enforce HTTPS** on.
 
