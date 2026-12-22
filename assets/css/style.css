@@ -933,3 +933,4 @@ a.pin span{cursor:pointer}
 .au-page .kimg::after,.au-page .tm-img::after{background:linear-gradient(90deg,var(--red),var(--gold),var(--green))}
 .au-page .ld .ring:nth-child(3){border-color:var(--green)}
 
+@media (max-width:800px){.team-grid>.tm:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}
