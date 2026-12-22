@@ -5,6 +5,9 @@
 #   - every 6 hours, to pick up new Instagram posts (see scripts/instagram-feed.mjs and README, "Instagram feed")
 #   - by hand: Actions tab -> "Build and deploy site" -> Run workflow
 #
+# If PREVIEW_BRANCH (below) is set, that branch is also published at bhattsound.com/preview/
+# so changes can be reviewed before they go live.
+#
 # The Instagram step only runs once the repository secret IG_ACCESS_TOKEN exists. If it fails
 # (for example an expired token) the run is marked failed so GitHub emails the owner, but the
 # site is still deployed with the last posts it fetched.
@@ -16,6 +19,11 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+
+env:
+  # A branch to show at bhattsound.com/preview/ for review before it goes live (hidden from search engines).
+  # Leave it empty ('') to switch the preview off. After pushing to that branch, run this workflow by hand.
+  PREVIEW_BRANCH: dec22-feedback
 
 permissions:
   contents: write
@@ -89,6 +97,18 @@ jobs:
           mkdir _site
           git ls-files -z | grep -zvE '^(\.github/|scripts/|README\.md$|\.gitignore$)' | xargs -0 cp --parents -t _site
           ls -la _site
+
+      - name: Add the preview copy (bhattsound.com/preview/)
+        if: env.PREVIEW_BRANCH != ''
+        run: |
+          if git fetch --depth=1 origin "$PREVIEW_BRANCH"; then
+            mkdir -p _site/preview
+            git archive FETCH_HEAD -- . ':!.github' ':!scripts' ':!README.md' ':!.gitignore' ':!CNAME' ':!robots.txt' ':!sitemap.xml' | tar -x -C _site/preview
+            find _site/preview -name '*.html' -exec sed -i 's#<head>#<head>\n<meta name="robots" content="noindex, nofollow">#' {} +
+            echo "Preview of $PREVIEW_BRANCH added at /preview/"
+          else
+            echo "Branch $PREVIEW_BRANCH not found, no preview"
+          fi
 
       - uses: actions/configure-pages@v5
 
