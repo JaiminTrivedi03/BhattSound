@@ -9,7 +9,8 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 root.classList.add('js');
 
 /* ---------- contact details (one place to change them) ---------- */
-const WA='919825079373', MAIL='bhattsound@gmail.com';
+/* India by default; the Australia page sets its own on <body data-wa data-mail> */
+const WA=document.body.dataset.wa||'919825079373', MAIL=document.body.dataset.mail||'bhattsound@gmail.com';
 
 /* ---------- Instagram ----------
    A live feed needs either post links or a feed widget. Paste public post links here, e.g.

@@ -793,3 +793,56 @@ a.pin span{cursor:pointer}
 .fb-btn svg{width:20px;height:20px}
 @media (max-width:600px){.fb-btn{flex:1 1 100%;justify-content:center;padding-block:12px}}
 #atrack .kcard figcaption{min-height:5.6em;align-content:center}
+
+/* ===== Australia page (December 22 update): same Bhatt Sound theme, with Australian touches ===== */
+.au-page{--navy:#00247d}
+.au-flag{display:block;width:100%;height:auto;border-radius:2px;box-shadow:0 1px 3px rgba(0,20,80,.25)}
+/* loading screen: logo, then the flag and "Bhatt Sound Australia" */
+.ld-au{display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(8px);animation:ldau .7s cubic-bezier(.2,.8,.2,1) .75s forwards}
+.ld-au .au-flag{width:46px}
+.ld-au span{font:500 .78rem var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--navy)}
+@keyframes ldau{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ld-au{opacity:1;transform:none;animation:none}}
+/* logo lockup in the menu bar and footer: the original logo, then the flag and "Australia" */
+.au-brand{display:flex;align-items:center;gap:12px;width:auto!important;text-decoration:none}
+.au-brand .au-logo{display:block;width:92px;flex:none}
+.au-brand .au-logo .logo{width:100%;display:block}
+.au-tag{display:grid;gap:4px;justify-items:start;padding-left:12px;border-left:1px solid var(--line)}
+.au-tag .au-flag{width:30px}
+.au-tag b{font:500 .62rem var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--navy)}
+.fcol .au-brand .au-logo{width:120px}
+@media (max-width:600px){.au-brand .au-logo{width:78px}.au-tag .au-flag{width:24px}.au-tag b{font-size:.56rem;letter-spacing:.22em}}
+/* the Southern Cross over the hero */
+.au-hero{position:relative}
+.au-sky{position:absolute;top:clamp(86px,8vw,110px);right:clamp(18px,6vw,96px);width:clamp(54px,5.4vw,84px);color:var(--navy);opacity:.2;pointer-events:none}
+.au-sky svg{width:100%;height:auto;display:block}
+@media (max-width:900px){.au-sky{left:auto;right:18px;top:84px}}
+/* services: seven cards, the last one wide */
+.au-svc .au-hire{grid-column:span 12}
+@media(max-width:900px){.au-svc .au-hire{grid-column:span 12}}
+.au-svc .card.has-photo{min-height:300px}
+/* social section on the Australia page */
+.au-social{background:var(--bg-2)}
+/* Our Team */
+.au-team{padding-block:clamp(60px,8vw,110px);background:var(--bg)}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(20px,3vw,36px)}
+.tm{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(60,30,10,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.tm:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(60,30,10,.14)}
+.tm-img{aspect-ratio:4/5;overflow:hidden;background:var(--paper);position:relative}
+.tm-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tm-img::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--red),var(--saffron),var(--teal))}
+.tm figcaption{display:grid;gap:4px;padding:16px 18px 20px}
+.tm figcaption b{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.15}
+.tm figcaption span{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tm-lead{margin-top:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:minmax(220px,380px) 1fr;gap:clamp(20px,3.4vw,48px);align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2vw,24px);box-shadow:0 16px 40px rgba(60,30,10,.09)}
+.tm-lead .tm-img{border-radius:16px}
+.tm-lead-txt{display:grid;gap:12px;padding-block:8px;padding-right:clamp(0px,2vw,24px)}
+.tm-flag{width:42px}
+.tm-lead h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);line-height:1}
+.tm-role{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.tm-lead-txt p:not(.tm-role){color:var(--ink-2);max-width:62ch}
+@media (max-width:800px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-lead{grid-template-columns:1fr}.tm-lead .tm-img{max-width:420px}}
+@media (max-width:480px){.team-grid{grid-template-columns:1fr 1fr;gap:10px}.tm figcaption{padding:12px 12px 14px}.tm figcaption span{font-size:.62rem;letter-spacing:.08em}}
+
+.social .insta-txt{min-width:0}
+.au-social .insta-card:first-child .insta-h{font-size:clamp(1.25rem,1.85vw,1.6rem)}

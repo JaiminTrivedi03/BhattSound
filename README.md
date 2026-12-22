@@ -108,3 +108,9 @@ From then on it runs every 6 hours and only commits when there are new posts. In
 
 Behold renews the token for you. Its free plan shows up to 6 posts, updates once a day and allows 1,200 views a month. When that limit is reached, the feed pauses until the next month, and the profile card shows in its place. Paid plans raise these limits. With this option leave the GitHub secrets unset; the Action then skips the Instagram step.
 
+### December 22 update
+
+- **Artists:** the second row under the kathakars. Photos are `img/artists/01.jpg` to `24.jpg` (480 × 600, face-centred). The cards are in `index.html` and `australia/index.html` inside `<div class="ktrack" id="atrack">`; the order on the page is the order of the cards.
+- **Kathakars 20 and 21** are `img/kathakars/20.jpg` and `21.jpg`.
+- **Service photos** are in `img/services/` and set with `data-photo` on each service card.
+- **Australia page:** its own phone, WhatsApp and email are set on `<body data-wa="61410054901" data-mail="bhattsoundaustralia@gmail.com">`, and the links in the page use the same details. The team photos are `img/team-au/01.jpg` to `04.jpg`. The "Sound Equipment Hire" description is a draft waiting for the client's approval.
