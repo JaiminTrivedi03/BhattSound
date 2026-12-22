@@ -814,9 +814,6 @@ a.pin span{cursor:pointer}
 @media (max-width:600px){.au-brand .au-logo{width:78px}.au-tag .au-flag{width:24px}.au-tag b{font-size:.56rem;letter-spacing:.22em}}
 /* the Southern Cross over the hero */
 .au-hero{position:relative}
-.au-sky{position:absolute;top:clamp(86px,8vw,110px);right:clamp(18px,6vw,96px);width:clamp(54px,5.4vw,84px);color:var(--navy);opacity:.2;pointer-events:none}
-.au-sky svg{width:100%;height:auto;display:block}
-@media (max-width:900px){.au-sky{left:auto;right:18px;top:84px}}
 /* services: seven cards, the last one wide */
 .au-svc .au-hire{grid-column:span 12}
 @media(max-width:900px){.au-svc .au-hire{grid-column:span 12}}
@@ -846,3 +843,93 @@ a.pin span{cursor:pointer}
 
 .social .insta-txt{min-width:0}
 .au-social .insta-card:first-child .insta-h{font-size:clamp(1.25rem,1.85vw,1.6rem)}
+
+/* ===== Australia page: full Australian theme (night-sky navy, flag red, green and gold),
+   keeping the Bhatt Sound logo, fonts, red buttons and layouts ===== */
+.au-page{
+  --bg:#ffffff; --bg-2:#f1f5fc; --bg-3:#e2eaf7;
+  --fg:#0b1533; --ink:#0b1533; --ink-2:#2c3a5e; --muted:#58627d; --line:rgba(0,36,125,.14);
+  --accent:#c8102e; --saffron:#ffcd00; --paper:#e9f0fb;
+  --navy:#00247d; --navy-2:#061646; --gold:#ffcd00; --green:#00843d;
+}
+.au-page ::selection{background:#ffcd00;color:#061646}
+/* loading screen */
+.au-page #loader{background:#fff}
+.au-page .ld .ring{border-color:var(--navy)}
+.au-page .ld .ring:nth-child(2){border-color:var(--red)}
+.au-page .ld .ring:nth-child(3){border-color:var(--gold)}
+.au-page .eq i{background:var(--navy)}
+.au-page .ld .hz{color:var(--navy)}
+/* menu bar: always solid so the logo sits on white over the night sky */
+.au-page .nav{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.au-page .nav ul a{color:var(--ink-2)}
+.au-page .nav ul a:hover{color:var(--accent)}
+/* hero: night sky over Australia */
+.au-page .au-hero{background:radial-gradient(60% 75% at 78% 42%,#1b3f9e 0%,#00247d 42%,#061646 100%);color:#fff}
+.au-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.au-stars{position:absolute;inset:0;width:100%;height:100%}
+.au-stars circle{fill:#fff;opacity:.55;animation:twk 4s ease-in-out infinite;animation-delay:calc(var(--t)*-1)}
+@keyframes twk{0%,100%{opacity:.2}50%{opacity:.85}}
+.au-sky .au-cross{position:absolute;top:clamp(80px,9vw,120px);right:clamp(18px,5vw,80px);width:clamp(84px,9vw,140px);height:auto;color:#fff;opacity:.92;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+@media (max-width:900px){.au-sky .au-cross{width:70px;top:84px;right:14px;opacity:.75}}
+@media (prefers-reduced-motion:reduce){.au-stars circle{animation:none}}
+.au-page .au-hero .wrap{position:relative;z-index:1}
+.au-page .au-hero .eyebrow{color:var(--gold)}
+.au-page .au-h1{color:#fff}
+.au-page .au-h1 em{color:var(--red);text-shadow:0 2px 24px rgba(241,18,27,.35)}
+.au-page .au-sub{color:#dbe4fa}
+.au-page .au-hero .lede{color:#b9c6e8}
+.au-page .au-map .d{fill:var(--gold);opacity:.62}
+.au-page .au-map .arc{stroke:var(--gold);opacity:.7}
+.au-page .apin span{color:var(--navy);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.au-page .au-from{background:#fff;color:var(--navy)}
+.au-page .au-from small{color:var(--accent)}
+/* marquee in green and gold */
+.au-page .marq{background:var(--gold);color:var(--navy-2);border-color:transparent}
+.au-page .marq span::after{color:var(--green)}
+/* intro */
+.au-page .au-intro .cta-box{border-left:4px solid var(--navy);background:#fff}
+/* services: navy-tinted photos */
+.au-page .card.has-photo{background:linear-gradient(180deg,rgba(6,22,70,.22) 0%,rgba(6,22,70,.55) 45%,rgba(6,22,70,.9) 100%),var(--photo) center/cover!important}
+.au-page .card.has-photo .tag{color:var(--gold)}
+/* how we plan: on the night sky */
+.au-page .au-process{background:linear-gradient(180deg,#061646 0%,#00247d 100%);color:#fff}
+.au-page .au-process .eyebrow{color:var(--gold)}
+.au-page .au-process h2{color:#fff}
+.au-page .steps5::before{background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);opacity:.7}
+.au-page .steps5 li{color:var(--fg);box-shadow:0 14px 34px rgba(0,0,0,.25);border-color:transparent}
+/* kathakars and artists */
+.au-page .voices{background:linear-gradient(180deg,#fff 0%,var(--bg-2) 100%)}
+.au-page .kcard,.au-page .tm,.au-page .steps5 li,.au-page .askcard,.au-page .info,.au-page .insta-card{box-shadow:0 12px 30px rgba(0,26,90,.08)}
+/* testimonials */
+.au-page .testi{background:radial-gradient(70% 90% at 85% 20%,#dbe7ff 0%,var(--bg-2) 55%)}
+/* social */
+.au-page .au-social{background:#fff}
+.au-page .au-social .insta-card:first-child{background:linear-gradient(120deg,#fff 0%,#f4f7ff 60%,#fff6d6 100%)}
+/* organisers */
+.au-page .org-r{background:var(--paper);border-color:var(--line)}
+.au-page .checks li{border-bottom-color:var(--line)}
+/* our team: white cards on the night sky */
+.au-page .au-team{background:radial-gradient(70% 80% at 20% 0%,#1b3f9e 0%,#00247d 45%,#061646 100%);color:#fff}
+.au-page .au-team .eyebrow{color:var(--gold)}
+.au-page .au-team h2{color:#fff}
+.au-page .tm,.au-page .tm-lead{color:var(--fg);border-color:transparent;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+/* questions and enquiry */
+.au-page .qs details[open]{border-color:rgba(200,16,46,.45)!important}
+.au-page .contact{background:var(--bg-2)!important}
+.au-page .formcard{background:#fff}
+/* footer on the night sky */
+.au-page footer{background:#061646;color:#cdd7f0;border-top:0}
+.au-page footer .big span{-webkit-text-stroke:1px rgba(255,255,255,.28);background-image:linear-gradient(100deg,transparent 30%,var(--gold) 50%,transparent 70%)}
+.au-page .fcol{color:#b9c6e8}
+.au-page .fcol a:hover{color:var(--gold)}
+.au-page .fh{color:var(--gold)}
+.au-page .flinks a{color:#fff;border-bottom-color:rgba(255,255,255,.25)}
+.au-page footer .ftag{color:#fff}
+.au-page footer .bot{color:#9fb0d8}
+.au-page footer .au-brand{background:#fff;padding:10px 14px;border-radius:14px;justify-self:start}
+.au-page footer nav.fcol a{color:#dbe4fa}
+/* card underline in red, gold and green (the logo keeps its own teal) */
+.au-page .kimg::after,.au-page .tm-img::after{background:linear-gradient(90deg,var(--red),var(--gold),var(--green))}
+.au-page .ld .ring:nth-child(3){border-color:var(--green)}
+
