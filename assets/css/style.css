@@ -765,3 +765,31 @@ a.pin span{cursor:pointer}
   .insta-h{font-size:1.6rem}.insta-p{font-size:.92rem}
   .insta-btn{flex:1 1 100%;justify-content:center;padding-block:12px}
 }
+
+/* ===== December 22 update ===== */
+/* Voices: two rows (kathakars, then artists), arrows on each row, one pause button */
+.voices .krow{position:relative}
+.voices .krow+.krow{margin-top:clamp(8px,1.2vw,16px)}
+.voices #atrack .kcard{flex-basis:clamp(180px,17.5vw,236px)}
+.knav{position:absolute;z-index:3;top:calc(6px + clamp(200px,20vw,268px)*.625);transform:translateY(-50%);background:#fff;box-shadow:0 8px 22px rgba(40,20,8,.16);opacity:.92;transition:opacity .25s,transform .25s}
+.krow:has(#atrack) .knav{top:calc(6px + clamp(180px,17.5vw,236px)*.625)}
+.knav.prev{left:clamp(6px,1.6vw,22px)}.knav.next{right:clamp(6px,1.6vw,22px)}
+.knav:hover{opacity:1;transform:translateY(-50%) scale(1.06)}
+@media (hover:none),(max-width:700px){.knav{display:none}}
+/* About Us: three short paragraphs */
+.about-b{display:grid;gap:.75em}
+.about-b p{margin:0}
+/* service cards with photos: keep the text readable over any photo */
+.card.has-photo{background:linear-gradient(180deg,rgba(23,11,14,.25) 0%,rgba(23,11,14,.55) 45%,rgba(23,11,14,.9) 100%),var(--photo) center/cover!important}
+.card.has-photo h3{color:#fff}
+/* Instagram + Facebook cards side by side */
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(12px,1.6vw,20px)}
+.social .insta-card{height:100%}
+.fb-av{background:#1877f2}
+.fb-av span{color:#1877f2}
+.fb-av svg{width:54%;height:54%}
+.fb-card{background:linear-gradient(120deg,#fff 0%,#f3f7ff 60%,#e6efff 100%)}
+.fb-btn{background:#1877f2;color:#fff}
+.fb-btn svg{width:20px;height:20px}
+@media (max-width:600px){.fb-btn{flex:1 1 100%;justify-content:center;padding-block:12px}}
+#atrack .kcard figcaption{min-height:5.6em;align-content:center}
