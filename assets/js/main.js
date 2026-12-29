@@ -437,7 +437,9 @@ $$('.cp').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.copy;
   try{navigator.clipboard.writeText(v).then(ok,fb);}catch(e){fb();}}));
 
 /* ---------- Australia WhatsApp buttons carry an Australia greeting ---------- */
-$$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Namaste Bhatt Sound, I would like to discuss sound for an event in Australia.'));
+/* WhatsApp greeting: the page can set its own on <body data-wa-msg> */
+const WA_MSG=document.body.dataset.waMsg||'';
+$$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(WA_MSG||'Namaste Bhatt Sound, I would like to discuss sound for an event in Australia.'));
 
 /* ---------- enquiry -> email (primary) or WhatsApp (direct), no backend ---------- */
 (function(){const form=$('#enq');if(!form)return;
@@ -446,9 +448,11 @@ $$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURICompo
   const lbl=id=>{const l=$('label[for="f-'+id+'"]');return l?l.textContent:id;};
   const FIELDS=['name','phone','email','type','date','place','crowd','dur','msg'];
   function text(){const L=['Namaste Bhatt Sound,',intro,''];FIELDS.forEach(k=>{if(F(k))L.push(lbl(k)+': '+F(k));});return L.join('\n');}
+  function waText(){if(!WA_MSG)return text();const L=[WA_MSG,''];FIELDS.forEach(k=>{if(F(k))L.push(lbl(k)+': '+F(k));});return L.join('\n');}
+  const CC=document.body.dataset.mailCc||'';
   function sync(){const any=FIELDS.some(k=>F(k));const t=encodeURIComponent(text());
-    if(goWa)goWa.href='https://wa.me/'+WA+'?text='+(any?t:encodeURIComponent('Namaste Bhatt Sound, '+intro.charAt(0).toLowerCase()+intro.slice(1)));
-    if(goMail)goMail.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj+(F('type')?': '+F('type'):'')+(F('name')?' ('+F('name')+')':''))+'&body='+t;}
+    if(goWa)goWa.href='https://wa.me/'+WA+'?text='+(any?encodeURIComponent(waText()):encodeURIComponent(WA_MSG||('Namaste Bhatt Sound, '+intro.charAt(0).toLowerCase()+intro.slice(1))));
+    if(goMail)goMail.href='mailto:'+MAIL+'?'+(CC?'cc='+encodeURIComponent(CC)+'&':'')+'subject='+encodeURIComponent(subj+(F('type')?': '+F('type'):'')+(F('name')?' ('+F('name')+')':''))+'&body='+t;}
   form.addEventListener('input',()=>{if(err)err.textContent='';sync();});
   form.addEventListener('submit',e=>e.preventDefault());
   if(goMail)goMail.addEventListener('click',e=>{sync();
