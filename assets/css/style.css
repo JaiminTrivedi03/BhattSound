@@ -819,6 +819,7 @@ a.pin span{cursor:pointer}
 @media (max-width:900px){.au-sky{left:auto;right:18px;top:84px}}
 /* services: seven cards, the last one wide */
 .au-svc .au-hire{grid-column:span 12}
+.au-svc .au-half{grid-column:span 6}
 @media(max-width:900px){.au-svc .au-hire{grid-column:span 12}}
 .au-svc .card.has-photo{min-height:300px}
 /* social section on the Australia page */
@@ -847,3 +848,4 @@ a.pin span{cursor:pointer}
 .social .insta-txt{min-width:0}
 .au-social .insta-card:first-child .insta-h{font-size:clamp(1.25rem,1.85vw,1.6rem)}
 @media (max-width:800px){.team-grid>.tm:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}}
+@media(max-width:900px){.au-svc .au-half{grid-column:span 12}}
