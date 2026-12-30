@@ -924,3 +924,32 @@ footer .credits a:hover{color:var(--red);text-decoration-color:currentColor}
 @media(max-width:600px){footer .credits{display:grid;gap:6px}footer .credits i{display:none}}
 /* Stable heights while web fonts load (no layout shift) */
 .btn{line-height:1.25}
+
+/* Katha page (katha-sound-system/) */
+.page-hero{min-height:0;align-items:stretch}
+.page-hero .wrap{padding-block:118px clamp(36px,5vw,64px);gap:16px}
+.page-hero h1{font-size:clamp(2.3rem,5.2vw,4.4rem);max-width:17ch}
+.page-hero .lede{max-width:56ch;font-size:clamp(1.08rem,1.6vw,1.3rem);color:var(--ink-2)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;font:500 .74rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{color:var(--accent);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.steps4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps4{grid-template-columns:1fr}}
+.page-cta{padding-block:clamp(10px,2vw,20px) clamp(48px,7vw,90px)}
+.card-more{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:600 .92rem/1.3 var(--body);color:inherit;text-decoration:underline;text-underline-offset:4px;position:relative;z-index:2}
+.card-more:hover{color:var(--saffron)}
+/* four testimonials: two per row */
+.vgrid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.vgrid.four{grid-template-columns:1fr}}
+
+/* designer credit: a small card with photo and link (hover or keyboard focus on wide screens, shown below the credit on touch screens) */
+footer .dev{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+.dev-card{position:absolute;right:0;bottom:calc(100% + 12px);z-index:5;display:flex;gap:14px;align-items:center;width:max-content;max-width:min(340px,86vw);padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(23,11,14,.16);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility .25s}
+.dev-card img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 2px var(--saffron)}
+.dev-txt{display:grid;gap:3px;text-align:left}
+.dev-txt b{font:400 1.08rem/1.2 var(--display);color:var(--fg)}
+.dev-txt small{font-size:.84rem;line-height:1.35;color:var(--muted)}
+footer .credits .dev-txt a{font-weight:600;font-size:.86rem;color:var(--red-btn);text-decoration:none}
+footer .credits .dev-txt a:hover{text-decoration:underline}
+.dev:hover .dev-card,.dev:focus-within .dev-card{opacity:1;visibility:visible;transform:none}
+@media (hover:none),(max-width:600px){.dev-card{position:static;opacity:1;visibility:visible;transform:none;margin-top:10px;flex-basis:100%;box-shadow:0 8px 24px rgba(23,11,14,.08)}}

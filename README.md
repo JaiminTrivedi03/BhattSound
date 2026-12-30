@@ -18,7 +18,7 @@ assets/css/style.css        all styles (both pages)
 assets/js/main.js           all behaviour (both pages; each feature only runs if its section exists)
 assets/js/world-dots.js     world map data (home)
 assets/js/au-dots.js        Australia map data (Australia page)
-img/kathakars/01–19.jpg     Kathakar cards, in the client's sequence (01 = Dongre Ji Maharaj, archive photo)
+img/kathakars/<name>-bhatt-sound.webp   Kathakar cards (file names are the kathakar names, for Google Images)
 img/gallery/thumb, full     gallery photos (thumbnail + full size for the lightbox)
 img/audience.jpg            audience band photo
 img/arch.jpg                1988 archive photo (Our Story)
@@ -111,7 +111,7 @@ Behold renews the token for you. Its free plan shows up to 6 posts, updates once
 
 ### December 22 update
 
-- **Artists:** the second row under the kathakars. Photos are `img/artists/01.jpg` to `24.jpg` (480 × 600, face-centred). The cards are in `index.html` and `australia/index.html` inside `<div class="ktrack" id="atrack">`; the order on the page is the order of the cards.
+- **Artists:** the second row under the kathakars. Photos are `img/artists/<name>-bhatt-sound.webp` (480 × 600, face-centred, named after the artist). The cards are in `index.html` and `australia/index.html` inside `<div class="ktrack" id="atrack">`; the order on the page is the order of the cards.
 - **Kathakars 20 and 21** are `img/kathakars/20.jpg` and `21.jpg`.
 - **Service photos** are in `img/services/` and set with `data-photo` on each service card.
 - **Australia page:** its own phone, WhatsApp and email are set on `<body data-wa="61410054901" data-mail="bhattsoundaustralia@gmail.com">`, and the links in the page use the same details. The team photos are `img/team-au/01.jpg` to `04.jpg`. The "Sound Equipment Hire" description is a draft waiting for the client's approval.
