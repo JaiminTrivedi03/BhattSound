@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js')</script>
   <!-- Google tag start: Google Tag Manager GTM-TCQB4444 (Google Analytics 4: G-GMW1ZFCG3D). Removed from the /preview/ copy by the deploy workflow. -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -10,12 +11,14 @@
     /* Consent defaults: no advertising storage; UK and EEA visitors are counted without analytics cookies (no cookie banner on this site) */
     gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
     gtag('consent', 'default', {analytics_storage: 'denied', region: ['GB','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','CH']});
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCQB4444"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    /* Speed: the Tag Manager file loads on the visitor's first scroll, tap, key press or mouse move,
+       or 3.5 seconds after the page has loaded, whichever comes first. Everything sent before then is queued. */
+    (function(){var on=0,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];
+      function load(){if(on)return;on=1;
+        var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TCQB4444';document.head.appendChild(s);}
+      ev.forEach(function(e){addEventListener(e,load,{passive:true,once:true});});
+      addEventListener('load',function(){setTimeout(load,3500);});})();
   </script>
   <!-- Google tag end -->
   <title>Katha, Wedding &amp; Event Sound Hire Australia | Bhatt Sound</title>
@@ -41,9 +44,9 @@
   <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+  <!-- Fonts (self-hosted in assets/fonts) -->
+  <link rel="preload" href="../assets/fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/style.css">
 
   <script type="application/ld+json">
@@ -252,42 +255,42 @@
       <h2 class="rv" style="--d:1">Event Sound Services</h2>
     </div>
     <div class="svc">
-      <article data-photo="../img/services/katha.jpg" class="card w rv">
+      <article data-photo="../img/services/katha.webp" class="card w rv">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 204h260"/><rect x="70" y="160" width="180" height="30" rx="4"/><path d="M92 190v14M228 190v14"/><path d="M100 160v-34q0-14 14-14h92q14 0 14 14v34"/><path d="M58 160V72M262 160V72"/><path d="M48 72h224M58 72q102-84 204 0"/><path d="M160 30V16M153 30h14l-3-9h-8z"/><path d="M58 80l12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10"/><path d="M146 158l28-24M174 158l-28-24"/><path d="M138 134q22-10 22 0q0-10 22 0"/><path d="M122 160q-8-38 8-58M198 160q8-38-8-58"/><circle cx="131" cy="99" r="5"/><circle cx="189" cy="99" r="5"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="pulse" cx="32" cy="24" r="20"/><circle class="pulse b" cx="32" cy="24" r="20"/><rect x="25" y="8" width="14" height="28" rx="7" fill="var(--bg)"/><path d="M18 28a14 14 0 0 0 28 0M32 42v12M22 56h20"/></svg>
         <span class="tag">Our speciality</span>
         <h3>Katha &amp; Spiritual Discourses</h3>
         <p>Spoken words, expression and music, supported so the kathakar's voice and the emotional character of the programme reach the whole gathering.</p>
       </article>
-      <article data-photo="../img/services/bhajan.jpg" class="card w rv" style="--d:1">
+      <article data-photo="../img/services/bhajan.webp" class="card w rv" style="--d:1">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 204h280"/><rect x="34" y="128" width="150" height="62" rx="5"/><path d="M34 128l10-46h130l10 46"/><path d="M58 82l-6 46M84 82l-4 46M110 82v46M136 82l4 46M160 82l6 46"/><path d="M44 146h130"/><path d="M56 146v18M68 146v18M80 146v18M92 146v18M104 146v18M116 146v18M128 146v18M140 146v18M152 146v18M164 146v18"/><ellipse cx="226" cy="122" rx="26" ry="8"/><path d="M200 122q-4 52 26 64q30-12 26-64"/><ellipse cx="280" cy="144" rx="22" ry="7"/><path d="M258 144q0 40 22 46q22-6 22-46"/><circle cx="226" cy="122" r="7"/><path d="M240 50a12 12 0 1 0 0.1 0M276 58a12 12 0 1 0 0.1 0M240 62q18 14 36 4"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v6"/><g class="swing"><path d="M32 12c-11 0-15 9-15 20v10h30V32c0-11-4-20-15-20z"/><path d="M13 42h38"/><circle cx="32" cy="50" r="4"/></g></svg>
         <span class="tag">Devotional &amp; folk</span>
         <h3>Bhajans, Lok Sangeet &amp; Dayro</h3>
         <p>Devotional music and Saurashtra's folk traditions, with the same care for the singer's voice.</p>
       </article>
-      <article data-photo="../img/services/concert.jpg" class="card w rv" style="--d:2">
+      <article data-photo="../img/services/concert.webp" class="card w rv" style="--d:2">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 204h288"/><path d="M16 24h288M16 34h288M16 24l12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10"/><path d="M110 34l-30 120M150 34l-6 120M190 34l10 120M230 34l36 120" stroke-dasharray="3 6"/><rect x="104" y="34" width="12" height="10" rx="2"/><rect x="144" y="34" width="12" height="10" rx="2"/><rect x="184" y="34" width="12" height="10" rx="2"/><rect x="224" y="34" width="12" height="10" rx="2"/><path d="M24 52h52l-4 18H28zM28 72h44l-4 18H32zM32 92h36l-3 18H35zM35 112h30l-2 18H37z"/><path d="M296 52h-52l4 18h40zM292 72h-44l4 18h36zM288 92h-36l3 18h30zM285 112h-30l2 18h26z"/><path d="M160 204v-66"/><path d="M146 204h28"/><rect x="154" y="112" width="12" height="22" rx="6"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="32" height="52" rx="4"/><circle class="thump" cx="32" cy="40" r="10"/><circle cx="32" cy="40" r="3" fill="currentColor"/><circle cx="32" cy="18" r="4"/></svg>
         <span class="tag">Live music</span>
         <h3>Concerts &amp; Live Music</h3>
         <p>Speech clarity, music power and presentation, without distortion.</p>
       </article>
-      <article data-photo="../img/services/corporate.jpg" class="card w rv">
+      <article data-photo="../img/services/corporate.webp" class="card w rv">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 204h280"/><rect x="64" y="26" width="192" height="108" rx="5"/><path d="M84 112l30-30 26 18 34-40 30 26 28-20"/><path d="M160 134v16"/><path d="M118 204l8-56h68l8 56z"/><path d="M126 160h68"/><path d="M180 148q6-24-8-34"/><circle cx="170" cy="112" r="4"/><path d="M36 204v-24h22v24M262 204v-24h22v24M30 180h34M256 180h34"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h6l4-14 6 28 6-36 6 40 6-30 5 18 4-6h9" stroke-dasharray="190" stroke-dashoffset="190"><animate attributeName="stroke-dashoffset" values="190;0;0;-190" keyTimes="0;.45;.6;1" dur="3.4s" repeatCount="indefinite"/></path></svg>
         <span class="tag">Speech</span>
         <h3>Corporate Events &amp; Conferences</h3>
         <p>Every word understood without ambiguity, and never harsh on the listener.</p>
       </article>
-      <article data-photo="../img/services/wedding.jpg" class="card w rv">
+      <article data-photo="../img/services/wedding.webp" class="card w rv">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 204h272"/><path d="M66 204V82M254 204V82M106 204V98M214 204V98"/><path d="M56 82q104-70 208 0"/><path d="M56 82h208"/><path d="M66 92q20 18 40 0q20 18 40 0q14 12 28 0q20 18 40 0q20 18 40 0"/><path d="M160 26V12M153 26h14l-3-9h-8z"/><path d="M134 204h52l-6-14h-40z"/><path d="M160 186q-14-14 0-34q14 18 0 34z"/><path d="M98 204q-6-20 8-26q14 6 8 26M206 204q-6-20 8-26q14 6 8 26"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="flick" d="M32 8c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z"/><path d="M10 40h44c0 9-9 16-22 16S10 49 10 40z"/></svg>
         <span class="tag">Family occasions</span>
         <h3>Weddings &amp; Private Celebrations</h3>
         <p>The right sound for the occasions that matter most to a family.</p>
       </article>
-      <article data-photo="../img/services/fairs.jpg" class="card w rv" style="--d:1">
+      <article data-photo="../img/services/fairs.webp" class="card w rv" style="--d:1">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 206h288"/><circle cx="98" cy="104" r="62"/><circle cx="98" cy="104" r="10"/><path d="M98 42v124M36 104h124M54 60l88 88M142 60l-88 88"/><path d="M98 104l-34 102M98 104l34 102"/><circle cx="98" cy="38" r="7"/><circle cx="160" cy="104" r="7"/><circle cx="36" cy="104" r="7"/><circle cx="142" cy="60" r="7"/><circle cx="54" cy="60" r="7"/><path d="M186 206l46-96 46 96zM232 110V92l16 6-16 6"/><path d="M214 206l18-40 18 40"/><path d="M170 34q70 34 140 0"/><path d="M182 40l6 14 8-10M210 50l6 14 8-12M244 52l6 14 8-14M276 46l6 12 8-14"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54h48M14 54V30l18-18 18 18v24M32 12V5M32 5l8 3-8 3"/><path d="M26 54V40a6 6 0 0 1 12 0v14"/></svg>
         <span class="tag">Open grounds</span>
@@ -295,7 +298,7 @@
         <p>Whatever the event, the plan starts from its venue, audience and purpose.</p>
       </article>
       <!-- DRAFT: description written by us, waiting for the client's approval -->
-      <article data-photo="../img/services/rent.jpg" class="card full au-rent rv">
+      <article data-photo="../img/services/rent.webp" class="card full au-rent rv">
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10v44M32 10v44M50 10v44"/><rect x="9" y="17" width="10" height="7" rx="2"/><rect x="27" y="35" width="10" height="7" rx="2"/><rect x="45" y="24" width="10" height="7" rx="2"/></svg>
         <span class="tag">Equipment</span>
         <h3>Rent Sound Equipment</h3>
@@ -318,57 +321,57 @@
   <div class="krow">
     <button class="kbtn knav prev" type="button" data-dir="-1" aria-label="Previous kathakars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ktrack" id="ktrack" tabindex="0" role="region" aria-label="Kathakars served by Bhatt Sound. Scrolls on its own; drag, swipe or use the arrow keys to move through it.">
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/01.jpg" width="480" height="600" alt="Param Pujya Shri Dongre Ji Maharaj" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Dongre Ji Maharaj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/02.jpg" width="480" height="600" alt="Param Pujya Bhaishri Rameshbhai Oza" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Rameshbhai Oza</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/03.jpg" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Nityaswarupdasji" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Nityaswarupdasji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/04.jpg" width="480" height="600" alt="Param Pujya Swami Govinda Dev Giri Ji Maharaj, Shri Ram Mandir Ayodhya Koshadhyaksh" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Swami Govinda Dev Giri Ji Maharaj</b><em>Shri Ram Mandir Ayodhya Koshadhyaksh</em></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/05.jpg" width="480" height="600" alt="Param Pujya Shri Jignesh Dada" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Jignesh Dada</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/06.jpg" width="480" height="600" alt="Param Pujya Shri Pundrik Goswami Ji Maharaj" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Pundrik Goswami Ji Maharaj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/07.jpg" width="480" height="600" alt="Param Pujya Govats Shri Radha Krishna Ji Maharaj" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Govats Shri Radha Krishna Ji Maharaj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/08.jpg" width="480" height="600" alt="Param Pujya Vaishnavacharya Shri Dwarkeshlalji Mahodayshri" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Vaishnavacharya Shri Dwarkeshlalji Mahodayshri</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/09.jpg" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Gyanjivandasji, Kundaldham" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Gyanjivandasji</b><em>Kundaldham</em></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/10.jpg" width="480" height="600" alt="Param Pujya Mata Kankeshwari Deviji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Mata Kankeshwari Deviji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/11.jpg" width="480" height="600" alt="Pujyapad Goswami 108 Shri Indirabetiji, Pujya Jiji" loading="lazy" draggable="false"></div><figcaption><small>Pujyapad</small><b>Goswami 108 Shri Indirabetiji</b><em>Pujya Jiji</em></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/12.jpg" width="480" height="600" alt="Devi Chitralekhaji" loading="lazy" draggable="false"></div><figcaption><small>&nbsp;</small><b>Devi Chitralekhaji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/13.jpg" width="480" height="600" alt="Pujya Jaya Kishori Ji" loading="lazy" draggable="false"></div><figcaption><small>Pujya</small><b>Jaya Kishori Ji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/14.jpg" width="480" height="600" alt="Param Pujya Shri Vrajrajkumarji Mahodayshri" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Vrajrajkumarji Mahodayshri</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/15.jpg" width="480" height="600" alt="Param Pujya Bhaishri Yagneshbhai Oza" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Yagneshbhai Oza</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/16.jpg" width="480" height="600" alt="Param Pujya Shri Shyambhai Thakar" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Shyambhai Thakar</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/17.jpg" width="480" height="600" alt="Param Pujya Acharya Shri Mridul Krishna Goswami Ji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Mridul Krishna Goswami Ji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/18.jpg" width="480" height="600" alt="Param Pujya Acharya Shri Gaurav Krishna Goswami Ji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Gaurav Krishna Goswami Ji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/19.jpg" width="480" height="600" alt="Param Pujya Shri Kirit Bhaiji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Kirit Bhaiji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/20.jpg" width="480" height="600" alt="Param Pujya Ranchodbhai Acharya" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Ranchodbhai Acharya</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/21.jpg" width="480" height="600" alt="Pujya Pandit Pradeep Ji Mishra" loading="lazy" draggable="false"></div><figcaption><small>Pujya Pandit</small><b>Pradeep Ji Mishra</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/dongre-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Dongre Ji Maharaj, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Dongre Ji Maharaj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/bhaishri-rameshbhai-oza-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Bhaishri Rameshbhai Oza, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Rameshbhai Oza</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/sadguru-swami-shri-nityaswarupdasji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Nityaswarupdasji, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Nityaswarupdasji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/swami-govinda-dev-giri-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Swami Govinda Dev Giri Ji Maharaj, Shri Ram Mandir Ayodhya Koshadhyaksh, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Swami Govinda Dev Giri Ji Maharaj</b><em>Shri Ram Mandir Ayodhya Koshadhyaksh</em></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/jignesh-dada-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Jignesh Dada, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Jignesh Dada</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/pundrik-goswami-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Pundrik Goswami Ji Maharaj, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Pundrik Goswami Ji Maharaj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/govats-shri-radha-krishna-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Govats Shri Radha Krishna Ji Maharaj, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Govats Shri Radha Krishna Ji Maharaj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/vaishnavacharya-shri-dwarkeshlalji-mahodayshri-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Vaishnavacharya Shri Dwarkeshlalji Mahodayshri, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Vaishnavacharya Shri Dwarkeshlalji Mahodayshri</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/sadguru-swami-shri-gyanjivandasji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Gyanjivandasji, Kundaldham, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Gyanjivandasji</b><em>Kundaldham</em></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/mata-kankeshwari-deviji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Mata Kankeshwari Deviji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Mata Kankeshwari Deviji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/pujyapad-goswami-108-shri-indirabetiji-bhatt-sound.webp" width="480" height="600" alt="Pujyapad Goswami 108 Shri Indirabetiji, Pujya Jiji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Pujyapad</small><b>Goswami 108 Shri Indirabetiji</b><em>Pujya Jiji</em></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/devi-chitralekhaji-bhatt-sound.webp" width="480" height="600" alt="Devi Chitralekhaji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>&nbsp;</small><b>Devi Chitralekhaji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/pujya-jaya-kishori-ji-bhatt-sound.webp" width="480" height="600" alt="Pujya Jaya Kishori Ji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Pujya</small><b>Jaya Kishori Ji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/vrajrajkumarji-mahodayshri-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Vrajrajkumarji Mahodayshri, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Vrajrajkumarji Mahodayshri</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/bhaishri-yagneshbhai-oza-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Bhaishri Yagneshbhai Oza, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Yagneshbhai Oza</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/shyambhai-thakar-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Shyambhai Thakar, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Shyambhai Thakar</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/acharya-shri-mridul-krishna-goswami-ji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Acharya Shri Mridul Krishna Goswami Ji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Mridul Krishna Goswami Ji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/acharya-shri-gaurav-krishna-goswami-ji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Acharya Shri Gaurav Krishna Goswami Ji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Gaurav Krishna Goswami Ji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/kirit-bhaiji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Kirit Bhaiji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Kirit Bhaiji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/ranchodbhai-acharya-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Ranchodbhai Acharya, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Ranchodbhai Acharya</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/kathakars/pujya-pandit-pradeep-ji-mishra-bhatt-sound.webp" width="480" height="600" alt="Pujya Pandit Pradeep Ji Mishra, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Pujya Pandit</small><b>Pradeep Ji Mishra</b></figcaption></figure>
     </div>
     <button class="kbtn knav next" type="button" data-dir="1" aria-label="Next kathakars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="krow">
     <button class="kbtn knav prev" type="button" data-dir="-1" aria-label="Previous artists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ktrack" id="atrack" data-flow="-1" tabindex="0" role="region" aria-label="Artists served by Bhatt Sound. Scrolls on its own; drag, swipe or use the arrow keys to move through it.">
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/01.jpg" width="480" height="600" alt="Kirtidan Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Kirtidan Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/02.jpg" width="480" height="600" alt="Rahat Fateh Ali Khan" loading="lazy" draggable="false"></div><figcaption><b>Rahat Fateh Ali Khan</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/03.jpg" width="480" height="600" alt="Mayabhai Ahir" loading="lazy" draggable="false"></div><figcaption><b>Mayabhai Ahir</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/04.jpg" width="480" height="600" alt="Sairam Dave" loading="lazy" draggable="false"></div><figcaption><b>Sairam Dave</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/05.jpg" width="480" height="600" alt="Osman Mir" loading="lazy" draggable="false"></div><figcaption><b>Osman Mir</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/06.jpg" width="480" height="600" alt="Rajbha Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Rajbha Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/07.jpg" width="480" height="600" alt="Kinjal Dave" loading="lazy" draggable="false"></div><figcaption><b>Kinjal Dave</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/08.jpg" width="480" height="600" alt="Geetaben Rabari" loading="lazy" draggable="false"></div><figcaption><b>Geetaben Rabari</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/09.jpg" width="480" height="600" alt="Praful Dave" loading="lazy" draggable="false"></div><figcaption><b>Praful Dave</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/10.jpg" width="480" height="600" alt="Devayat Khavad" loading="lazy" draggable="false"></div><figcaption><b>Devayat Khavad</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/11.jpg" width="480" height="600" alt="Jignesh Barot" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Barot</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/12.jpg" width="480" height="600" alt="Narayan Swami" loading="lazy" draggable="false"></div><figcaption><b>Narayan Swami</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/13.jpg" width="480" height="600" alt="Brijraj Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Brijraj Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/14.jpg" width="480" height="600" alt="Aghori Muzik" loading="lazy" draggable="false"></div><figcaption><b>Aghori Muzik</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/15.jpg" width="480" height="600" alt="Alpa Patel" loading="lazy" draggable="false"></div><figcaption><b>Alpa Patel</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/16.jpg" width="480" height="600" alt="Padma Shri Bhikhudan Govindbhai Gadhvi" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Bhikhudan Govindbhai Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/17.jpg" width="480" height="600" alt="Dhirubhai Sarvaiya" loading="lazy" draggable="false"></div><figcaption><b>Dhirubhai Sarvaiya</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/18.jpg" width="480" height="600" alt="Farida Mir" loading="lazy" draggable="false"></div><figcaption><b>Farida Mir</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/19.jpg" width="480" height="600" alt="Hakabha Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Hakabha Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/20.jpg" width="480" height="600" alt="Padma Shri Hemant Chauhan" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Hemant Chauhan</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/21.jpg" width="480" height="600" alt="Jignesh Kaviraj" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Kaviraj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/22.jpg" width="480" height="600" alt="Jitu Dwarkawala" loading="lazy" draggable="false"></div><figcaption><b>Jitu Dwarkawala</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/23.jpg" width="480" height="600" alt="Rupali Jagga" loading="lazy" draggable="false"></div><figcaption><b>Rupali Jagga</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="../img/artists/24.jpg" width="480" height="600" alt="Padma Shri Shahabuddin Rathod" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Shahabuddin Rathod</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/kirtidan-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Kirtidan Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Kirtidan Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/rahat-fateh-ali-khan-bhatt-sound.webp" width="480" height="600" alt="Rahat Fateh Ali Khan, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Rahat Fateh Ali Khan</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/mayabhai-ahir-bhatt-sound.webp" width="480" height="600" alt="Mayabhai Ahir, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Mayabhai Ahir</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/sairam-dave-bhatt-sound.webp" width="480" height="600" alt="Sairam Dave, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Sairam Dave</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/osman-mir-bhatt-sound.webp" width="480" height="600" alt="Osman Mir, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Osman Mir</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/rajbha-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Rajbha Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Rajbha Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/kinjal-dave-bhatt-sound.webp" width="480" height="600" alt="Kinjal Dave, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Kinjal Dave</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/geetaben-rabari-bhatt-sound.webp" width="480" height="600" alt="Geetaben Rabari, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Geetaben Rabari</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/praful-dave-bhatt-sound.webp" width="480" height="600" alt="Praful Dave, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Praful Dave</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/devayat-khavad-bhatt-sound.webp" width="480" height="600" alt="Devayat Khavad, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Devayat Khavad</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/jignesh-barot-bhatt-sound.webp" width="480" height="600" alt="Jignesh Barot, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Barot</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/narayan-swami-bhatt-sound.webp" width="480" height="600" alt="Narayan Swami, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Narayan Swami</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/brijraj-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Brijraj Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Brijraj Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/aghori-muzik-bhatt-sound.webp" width="480" height="600" alt="Aghori Muzik, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Aghori Muzik</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/alpa-patel-bhatt-sound.webp" width="480" height="600" alt="Alpa Patel, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Alpa Patel</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/padma-shri-bhikhudan-govindbhai-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Padma Shri Bhikhudan Govindbhai Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Bhikhudan Govindbhai Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/dhirubhai-sarvaiya-bhatt-sound.webp" width="480" height="600" alt="Dhirubhai Sarvaiya, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Dhirubhai Sarvaiya</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/farida-mir-bhatt-sound.webp" width="480" height="600" alt="Farida Mir, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Farida Mir</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/hakabha-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Hakabha Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Hakabha Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/padma-shri-hemant-chauhan-bhatt-sound.webp" width="480" height="600" alt="Padma Shri Hemant Chauhan, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Hemant Chauhan</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/jignesh-kaviraj-bhatt-sound.webp" width="480" height="600" alt="Jignesh Kaviraj, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Kaviraj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/jitu-dwarkawala-bhatt-sound.webp" width="480" height="600" alt="Jitu Dwarkawala, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Jitu Dwarkawala</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/rupali-jagga-bhatt-sound.webp" width="480" height="600" alt="Rupali Jagga, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Rupali Jagga</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="../img/artists/padma-shri-shahabuddin-rathod-bhatt-sound.webp" width="480" height="600" alt="Padma Shri Shahabuddin Rathod, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Shahabuddin Rathod</b></figcaption></figure>
     </div>
     <button class="kbtn knav next" type="button" data-dir="1" aria-label="Next artists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -380,10 +383,11 @@
       <p class="eyebrow rv">In their words</p>
       <h2 class="rv" style="--d:1">Testimonials</h2>
     </div>
-    <div class="vgrid">
-      <figure class="vcard rv"><div class="vframe"><video src="../media/testimonials/testimonial-1.mp4" poster="../media/testimonials/testimonial-1.jpg" preload="none" playsinline controls width="732" height="412"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-1.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Sadguru Swami Shri Nityaswarupdasji"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>01</b>Sadguru Swami Shri Nityaswarupdasji</figcaption></figure>
-      <figure class="vcard rv" style="--d:1"><div class="vframe"><video src="../media/testimonials/testimonial-2.mp4" poster="../media/testimonials/testimonial-2.jpg" preload="none" playsinline controls width="736" height="414"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-2.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Bhaishri Rameshbhai Oza"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>02</b>Bhaishri Rameshbhai Oza</figcaption></figure>
-      <figure class="vcard rv" style="--d:2"><div class="vframe"><video src="../media/testimonials/testimonial-3.mp4" poster="../media/testimonials/testimonial-3.jpg" preload="none" playsinline controls width="694" height="390"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-3.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial 3"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>03</b>Testimonial</figcaption></figure>
+    <div class="vgrid four">
+      <figure class="vcard rv"><div class="vframe"><video src="../media/testimonials/testimonial-1.mp4" data-poster="../media/testimonials/testimonial-1.webp" preload="none" playsinline controls width="732" height="412"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-1.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Sadguru Swami Shri Nityaswarupdasji"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>01</b>Param Pujya Sadguru Swami Shri Nityaswarupdasji</figcaption></figure>
+      <figure class="vcard rv" style="--d:1"><div class="vframe"><video src="../media/testimonials/testimonial-4.mp4" data-poster="../media/testimonials/testimonial-4.webp" preload="none" playsinline controls width="904" height="508"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-4.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Sadguru Swami Shri Nityaswarupdasji"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>02</b>Param Pujya Sadguru Swami Shri Nityaswarupdasji</figcaption></figure>
+      <figure class="vcard rv" style="--d:2"><div class="vframe"><video src="../media/testimonials/testimonial-2.mp4" data-poster="../media/testimonials/testimonial-2.webp" preload="none" playsinline controls width="736" height="414"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-2.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Bhaishri Rameshbhai Oza"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>03</b>Param Pujya Bhaishri Rameshbhai Oza</figcaption></figure>
+      <figure class="vcard rv" style="--d:3"><div class="vframe"><video src="../media/testimonials/testimonial-3.mp4" data-poster="../media/testimonials/testimonial-3.webp" preload="none" playsinline controls width="694" height="390"><track kind="captions" srclang="en" label="English" src="../media/testimonials/testimonial-3.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Anandnathji Bapu"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>04</b>Param Pujya Anandnathji Bapu</figcaption></figure>
     </div>
   </div>
 </section>
@@ -460,12 +464,12 @@
       <h2 class="rv" style="--d:1">Our Team</h2>
     </div>
     <div class="team-grid">
-      <figure class="tm rv"><div class="tm-img"><img src="../img/team-au/01.jpg" width="640" height="800" alt="Shreyansh Patel, Sound Engineer, Bhatt Sound Australia" loading="lazy"></div><figcaption><b>Shreyansh Patel</b><span>Sound Engineer</span></figcaption></figure>
-      <figure class="tm rv" style="--d:1"><div class="tm-img"><img src="../img/team-au/02.jpg" width="640" height="800" alt="Darshan Lakhani, Sound Engineer, Bhatt Sound Australia" loading="lazy"></div><figcaption><b>Darshan Lakhani</b><span>Sound Engineer</span></figcaption></figure>
-      <figure class="tm rv" style="--d:2"><div class="tm-img"><img src="../img/team-au/03.jpg" width="640" height="800" alt="Abhishek Buha, Marketing Manager, Bhatt Sound Australia" loading="lazy"></div><figcaption><b>Abhishek Buha</b><span>Marketing Manager</span></figcaption></figure>
+      <figure class="tm rv"><div class="tm-img"><img src="../img/team-au/01.webp" width="640" height="800" alt="Shreyansh Patel, Sound Engineer, Bhatt Sound Australia" loading="lazy"></div><figcaption><b>Shreyansh Patel</b><span>Sound Engineer</span></figcaption></figure>
+      <figure class="tm rv" style="--d:1"><div class="tm-img"><img src="../img/team-au/02.webp" width="640" height="800" alt="Darshan Lakhani, Sound Engineer, Bhatt Sound Australia" loading="lazy"></div><figcaption><b>Darshan Lakhani</b><span>Sound Engineer</span></figcaption></figure>
+      <figure class="tm rv" style="--d:2"><div class="tm-img"><img src="../img/team-au/03.webp" width="640" height="800" alt="Abhishek Buha, Marketing Manager, Bhatt Sound Australia" loading="lazy"></div><figcaption><b>Abhishek Buha</b><span>Marketing Manager</span></figcaption></figure>
     </div>
     <article class="tm-lead rv">
-      <div class="tm-img"><img src="../img/team-au/04.jpg" width="640" height="800" alt="Abhishek Bhatt, Founder, Bhatt Sound Australia and Head Sound Engineer" loading="lazy"></div>
+      <div class="tm-img"><img src="../img/team-au/04.webp" width="640" height="800" alt="Abhishek Bhatt, Founder, Bhatt Sound Australia and Head Sound Engineer" loading="lazy"></div>
       <div class="tm-lead-txt">
         <span class="tm-flag"><svg class="au-flag" viewBox="0 0 120 60" aria-hidden="true"><defs><clipPath id="UJc3"><path d="M0 0h60v30H0z"/></clipPath><clipPath id="UJt3"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath></defs><rect width="120" height="60" fill="#00247d"/><g clip-path="url(#UJc3)"><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#UJt3)" stroke="#cf142b" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#cf142b" stroke-width="6"/></g><path fill="#fff" d="M90.00,45.71 L90.83,48.28 L93.35,47.33 L91.86,49.58 L94.18,50.95 L91.49,51.19 L91.86,53.87 L90.00,51.91 L88.14,53.87 L88.51,51.19 L85.82,50.95 L88.14,49.58 L86.65,47.33 L89.17,48.28Z M75.00,21.96 L75.83,24.53 L78.35,23.58 L76.86,25.83 L79.18,27.20 L76.49,27.44 L76.86,30.12 L75.00,28.16 L73.14,30.12 L73.51,27.44 L70.82,27.20 L73.14,25.83 L71.65,23.58 L74.17,24.53Z M90.00,5.71 L90.83,8.28 L93.35,7.33 L91.86,9.58 L94.18,10.95 L91.49,11.19 L91.86,13.87 L90.00,11.91 L88.14,13.87 L88.51,11.19 L85.82,10.95 L88.14,9.58 L86.65,7.33 L89.17,8.28Z M105.18,18.63 L106.01,21.20 L108.53,20.25 L107.04,22.50 L109.36,23.87 L106.67,24.11 L107.04,26.79 L105.18,24.83 L103.32,26.79 L103.69,24.11 L101.00,23.87 L103.32,22.50 L101.83,20.25 L104.35,21.20Z M96.00,30.00 L96.59,31.69 L98.38,31.73 L96.95,32.81 L97.47,34.52 L96.00,33.50 L94.53,34.52 L95.05,32.81 L93.62,31.73 L95.41,31.69Z M30.00,36.00 L31.74,41.40 L37.04,39.39 L33.90,44.11 L38.77,47.00 L33.13,47.49 L33.90,53.11 L30.00,49.00 L26.10,53.11 L26.87,47.49 L21.23,47.00 L26.10,44.11 L22.96,39.39 L28.26,41.40Z"/></svg></span>
         <h3>Abhishek Bhatt</h3>
@@ -570,7 +574,7 @@
     <div class="bot">
       <span lang="sa">॥ सुखस्य मूलं धर्मः ॥</span>
       <span>© Bhatt Sound. All rights reserved.</span>
-      <span class="credits"><span>Content &amp; graphics by <a href="https://chitragyaproductions.com/" target="_blank" rel="noopener">Chitragya Productions</a></span><i aria-hidden="true">·</i><span>Designed &amp; developed by <a href="https://jaimin-trivedi.vercel.app/" target="_blank" rel="noopener">Jaimin Trivedi</a></span></span>
+      <span class="credits"><span>Content &amp; graphics by <a href="https://chitragyaproductions.com/" target="_blank" rel="noopener">Chitragya Productions</a></span><i aria-hidden="true">·</i><span class="dev">Designed &amp; developed by <a class="dev-name" href="https://jaimin-trivedi.vercel.app/" target="_blank" rel="noopener" aria-describedby="devcard">Jaimin Trivedi</a><span class="dev-card" id="devcard" role="tooltip"><img src="../img/jaimin-trivedi-website-designer.webp" width="96" height="96" alt="Jaimin Trivedi, designer and developer of this website" loading="lazy" decoding="async"><span class="dev-txt"><b>Jaimin Trivedi</b><small>Designed, developed and built this website</small><a href="https://jaimin-trivedi.vercel.app/" target="_blank" rel="noopener">View portfolio <span aria-hidden="true">→</span></a></span></span></span></span>
     </div>
   </div>
 </footer>
@@ -579,7 +583,7 @@
 </div>
 
 
-<script src="../assets/js/au-dots.js"></script>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/au-dots.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
 </body>
 </html>

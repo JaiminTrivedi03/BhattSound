@@ -18,7 +18,7 @@ assets/css/style.css        all styles (both pages)
 assets/js/main.js           all behaviour (both pages; each feature only runs if its section exists)
 assets/js/world-dots.js     world map data (home)
 assets/js/au-dots.js        Australia map data (Australia page)
-img/kathakars/01–19.jpg     Kathakar cards, in the client's sequence (01 = Dongre Ji Maharaj, archive photo)
+img/kathakars/<name>-bhatt-sound.webp   Kathakar cards (file names are the kathakar names, for Google Images)
 img/gallery/thumb, full     gallery photos (thumbnail + full size for the lightbox)
 img/audience.jpg            audience band photo
 img/arch.jpg                1988 archive photo (Our Story)
@@ -111,7 +111,22 @@ Behold renews the token for you. Its free plan shows up to 6 posts, updates once
 
 ### December 22 update
 
-- **Artists:** the second row under the kathakars. Photos are `img/artists/01.jpg` to `24.jpg` (480 × 600, face-centred). The cards are in `index.html` and `australia/index.html` inside `<div class="ktrack" id="atrack">`; the order on the page is the order of the cards.
+- **Artists:** the second row under the kathakars. Photos are `img/artists/<name>-bhatt-sound.webp` (480 × 600, face-centred, named after the artist). The cards are in `index.html` and `australia/index.html` inside `<div class="ktrack" id="atrack">`; the order on the page is the order of the cards.
 - **Kathakars 20 and 21** are `img/kathakars/20.jpg` and `21.jpg`.
 - **Service photos** are in `img/services/` and set with `data-photo` on each service card.
 - **Australia page:** its own phone, WhatsApp and email are set on `<body data-wa="61410054901" data-mail="bhattsoundaustralia@gmail.com">`, and the links in the page use the same details. The team photos are `img/team-au/01.jpg` to `04.jpg`. The "Sound Equipment Hire" description is a draft waiting for the client's approval.
+
+## Speed, search and analytics (December 30 update)
+
+**Speed.** The published copy is built by `scripts/build.mjs` in the deploy workflow: the stylesheet is minified and put inline in each page (with the heading font, Rozha One, embedded), scripts are minified and the HTML is minified. The files in this repository stay readable; edit them as before. To try the build locally: `npm ci --prefix scripts && node scripts/build.mjs <copy-of-the-site>`.
+
+Other speed rules the pages now follow:
+- Fonts are self-hosted in `assets/fonts` (no Google Fonts request). The Devanagari and Latin files are cut down to the characters the site uses. **If you add new Devanagari text, re-cut the Devanagari fonts** (the characters are listed in the `pyftsubset` command in the commit that added them), or new letters will show in a fallback font.
+- Photos are WebP. Keep new photos in WebP too (quality about 80), with `width`, `height` and `loading="lazy"` on every `<img>` below the first screen.
+- The hero sand-plate animation (three.js) loads on the visitor's first scroll, touch, mouse move or key press. On wide screens a still frame, `img/hero-plate-d.webp`, shows until then.
+- Service photos, the audience photo, video posters and the world-map data load only when they come close to the screen.
+- The Google tag (GTM-TCQB4444, GA4 G-GMW1ZFCG3D) loads on the first interaction or 3.5 s after the page loads. Do not move it back to a plain `<script async>` in the head.
+
+**Search.** `sitemap.xml` lists both pages with their India/Australia language tags and every image. `llms.txt` describes the business for AI assistants. The file `<key>.txt` at the root is the IndexNow key: after every push to `main` the workflow tells Bing (and through it DuckDuckGo, Yahoo, Ecosia), Yandex, Seznam and Naver that the pages changed. `googleed8be655dbc04424.html` is the Google Search Console verification file. Do not delete either file.
+
+**Analytics events** (GA4): `contact_click`, `generate_lead`, `social_click`, `testimonial_play`, `australia_click`, sent from `assets/js/main.js`. Mark `generate_lead` as a key event in GA4.

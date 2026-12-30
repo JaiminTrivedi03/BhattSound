@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js')</script>
   <!-- Google tag start: Google Tag Manager GTM-TCQB4444 (Google Analytics 4: G-GMW1ZFCG3D). Removed from the /preview/ copy by the deploy workflow. -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -10,12 +11,14 @@
     /* Consent defaults: no advertising storage; UK and EEA visitors are counted without analytics cookies (no cookie banner on this site) */
     gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
     gtag('consent', 'default', {analytics_storage: 'denied', region: ['GB','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','CH']});
-  </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCQB4444"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    /* Speed: the Tag Manager file loads on the visitor's first scroll, tap, key press or mouse move,
+       or 3.5 seconds after the page has loaded, whichever comes first. Everything sent before then is queued. */
+    (function(){var on=0,ev=['scroll','pointerdown','touchstart','keydown','mousemove'];
+      function load(){if(on)return;on=1;
+        var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TCQB4444';document.head.appendChild(s);}
+      ev.forEach(function(e){addEventListener(e,load,{passive:true,once:true});});
+      addEventListener('load',function(){setTimeout(load,3500);});})();
   </script>
   <!-- Google tag end -->
   <title>Katha &amp; Live Event Sound System, Rajkot | Bhatt Sound</title>
@@ -43,10 +46,10 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+  <!-- Fonts (self-hosted in assets/fonts) -->
+  <link rel="preload" href="assets/fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero-plate-d.webp" as="image" type="image/webp" media="(min-width: 861px)">
 
   <link rel="stylesheet" href="assets/css/style.css">
 
@@ -189,6 +192,12 @@
   "inLanguage": "en",
   "publisher": {
     "@id": "https://bhattsound.com/#business"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Jaimin Trivedi",
+    "url": "https://jaimin-trivedi.vercel.app/",
+    "jobTitle": "IT Project Manager"
   }
 }
   </script>
@@ -198,8 +207,23 @@
   "@type": "VideoObject",
   "name": "Param Pujya Sadguru Swami Shri Nityaswarupdasji on Bhatt Sound",
   "description": "Param Pujya Sadguru Swami Shri Nityaswarupdasji speaks about Bhatt Sound, with English captions: “Number one sound: Bhatt Sound.”",
-  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-1.jpg",
+  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-1.webp",
   "contentUrl": "https://bhattsound.com/media/testimonials/testimonial-1.mp4",
+  "uploadDate": "2026-12-30T12:00:00+05:30",
+  "duration": "PT38S",
+  "publisher": {
+    "@id": "https://bhattsound.com/#business"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Param Pujya Sadguru Swami Shri Nityaswarupdasji on Bhatt Sound",
+  "description": "Param Pujya Sadguru Swami Shri Nityaswarupdasji speaks about Bhatt Sound, with English captions: “In all of Gujarat, the number one sound is Bhatt Sound.”",
+  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-4.webp",
+  "contentUrl": "https://bhattsound.com/media/testimonials/testimonial-4.mp4",
   "uploadDate": "2026-12-30T12:00:00+05:30",
   "duration": "PT38S",
   "publisher": {
@@ -213,7 +237,7 @@
   "@type": "VideoObject",
   "name": "Param Pujya Bhaishri Rameshbhai Oza on Bhatt Sound",
   "description": "Param Pujya Bhaishri Rameshbhai Oza speaks about Bhatt Sound, with English captions: “Mahadev likes abhishek. I like it.”",
-  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-2.jpg",
+  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-2.webp",
   "contentUrl": "https://bhattsound.com/media/testimonials/testimonial-2.mp4",
   "uploadDate": "2026-12-30T12:00:00+05:30",
   "duration": "PT52S",
@@ -226,9 +250,9 @@
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Bhatt Sound testimonial 3",
-  "description": "A testimonial about Bhatt Sound, with English captions: “The sound I'm speaking on today, I'm using for the first time in 50 years.”",
-  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-3.jpg",
+  "name": "Param Pujya Anandnathji Bapu on Bhatt Sound",
+  "description": "Param Pujya Anandnathji Bapu speaks about Bhatt Sound, with English captions: “The sound I'm speaking on today, I'm using for the first time in 50 years.”",
+  "thumbnailUrl": "https://bhattsound.com/media/testimonials/testimonial-3.webp",
   "contentUrl": "https://bhattsound.com/media/testimonials/testimonial-3.mp4",
   "uploadDate": "2026-12-30T12:00:00+05:30",
   "duration": "PT52S",
@@ -237,7 +261,7 @@
   }
 }
   </script>
-</head>
+  </head>
 <body>
 <div class="bar" id="bar"></div>
 
@@ -286,6 +310,7 @@
 </div>
 
 <section class="hero" id="top">
+  <div class="plate-poster" aria-hidden="true"></div>
   <canvas id="plate" aria-hidden="true"></canvas>
   <div class="readout">
     <span>Sound, made visible</span>
@@ -304,7 +329,7 @@
 
 <div class="marq" aria-hidden="true"><div id="mq"></div></div>
 
-<!-- Kathakars: photo files are img/kathakars/01.jpg … 19.jpg, in the client's sequence -->
+<!-- Kathakars: photo files are img/kathakars/01.webp … 21.webp, in the client's sequence -->
 <section class="voices" id="voices">
   <div class="wrap voices-head">
     <div>
@@ -317,57 +342,57 @@
   <div class="krow">
     <button class="kbtn knav prev" type="button" data-dir="-1" aria-label="Previous kathakars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ktrack" id="ktrack" tabindex="0" role="region" aria-label="Kathakars served by Bhatt Sound. Scrolls on its own; drag, swipe or use the arrow keys to move through it.">
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/01.jpg" width="480" height="600" alt="Param Pujya Shri Dongre Ji Maharaj" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Dongre Ji Maharaj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/02.jpg" width="480" height="600" alt="Param Pujya Bhaishri Rameshbhai Oza" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Rameshbhai Oza</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/03.jpg" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Nityaswarupdasji" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Nityaswarupdasji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/04.jpg" width="480" height="600" alt="Param Pujya Swami Govinda Dev Giri Ji Maharaj, Shri Ram Mandir Ayodhya Koshadhyaksh" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Swami Govinda Dev Giri Ji Maharaj</b><em>Shri Ram Mandir Ayodhya Koshadhyaksh</em></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/05.jpg" width="480" height="600" alt="Param Pujya Shri Jignesh Dada" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Jignesh Dada</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/06.jpg" width="480" height="600" alt="Param Pujya Shri Pundrik Goswami Ji Maharaj" loading="eager" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Pundrik Goswami Ji Maharaj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/07.jpg" width="480" height="600" alt="Param Pujya Govats Shri Radha Krishna Ji Maharaj" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Govats Shri Radha Krishna Ji Maharaj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/08.jpg" width="480" height="600" alt="Param Pujya Vaishnavacharya Shri Dwarkeshlalji Mahodayshri" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Vaishnavacharya Shri Dwarkeshlalji Mahodayshri</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/09.jpg" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Gyanjivandasji, Kundaldham" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Gyanjivandasji</b><em>Kundaldham</em></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/10.jpg" width="480" height="600" alt="Param Pujya Mata Kankeshwari Deviji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Mata Kankeshwari Deviji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/11.jpg" width="480" height="600" alt="Pujyapad Goswami 108 Shri Indirabetiji, Pujya Jiji" loading="lazy" draggable="false"></div><figcaption><small>Pujyapad</small><b>Goswami 108 Shri Indirabetiji</b><em>Pujya Jiji</em></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/12.jpg" width="480" height="600" alt="Devi Chitralekhaji" loading="lazy" draggable="false"></div><figcaption><small>&nbsp;</small><b>Devi Chitralekhaji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/13.jpg" width="480" height="600" alt="Pujya Jaya Kishori Ji" loading="lazy" draggable="false"></div><figcaption><small>Pujya</small><b>Jaya Kishori Ji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/14.jpg" width="480" height="600" alt="Param Pujya Shri Vrajrajkumarji Mahodayshri" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Vrajrajkumarji Mahodayshri</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/15.jpg" width="480" height="600" alt="Param Pujya Bhaishri Yagneshbhai Oza" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Yagneshbhai Oza</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/16.jpg" width="480" height="600" alt="Param Pujya Shri Shyambhai Thakar" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Shyambhai Thakar</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/17.jpg" width="480" height="600" alt="Param Pujya Acharya Shri Mridul Krishna Goswami Ji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Mridul Krishna Goswami Ji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/18.jpg" width="480" height="600" alt="Param Pujya Acharya Shri Gaurav Krishna Goswami Ji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Gaurav Krishna Goswami Ji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/19.jpg" width="480" height="600" alt="Param Pujya Shri Kirit Bhaiji" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Kirit Bhaiji</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/20.jpg" width="480" height="600" alt="Param Pujya Ranchodbhai Acharya" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Ranchodbhai Acharya</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/kathakars/21.jpg" width="480" height="600" alt="Pujya Pandit Pradeep Ji Mishra" loading="lazy" draggable="false"></div><figcaption><small>Pujya Pandit</small><b>Pradeep Ji Mishra</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/dongre-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Dongre Ji Maharaj, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Dongre Ji Maharaj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/bhaishri-rameshbhai-oza-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Bhaishri Rameshbhai Oza, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Rameshbhai Oza</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/sadguru-swami-shri-nityaswarupdasji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Nityaswarupdasji, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Nityaswarupdasji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/swami-govinda-dev-giri-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Swami Govinda Dev Giri Ji Maharaj, Shri Ram Mandir Ayodhya Koshadhyaksh, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Swami Govinda Dev Giri Ji Maharaj</b><em>Shri Ram Mandir Ayodhya Koshadhyaksh</em></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/jignesh-dada-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Jignesh Dada, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Jignesh Dada</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/pundrik-goswami-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Pundrik Goswami Ji Maharaj, kathakar served by Bhatt Sound" loading="lazy" decoding="async" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Pundrik Goswami Ji Maharaj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/govats-shri-radha-krishna-ji-maharaj-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Govats Shri Radha Krishna Ji Maharaj, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Govats Shri Radha Krishna Ji Maharaj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/vaishnavacharya-shri-dwarkeshlalji-mahodayshri-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Vaishnavacharya Shri Dwarkeshlalji Mahodayshri, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Vaishnavacharya Shri Dwarkeshlalji Mahodayshri</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/sadguru-swami-shri-gyanjivandasji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Sadguru Swami Shri Gyanjivandasji, Kundaldham, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Sadguru Swami Shri Gyanjivandasji</b><em>Kundaldham</em></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/mata-kankeshwari-deviji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Mata Kankeshwari Deviji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Mata Kankeshwari Deviji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/pujyapad-goswami-108-shri-indirabetiji-bhatt-sound.webp" width="480" height="600" alt="Pujyapad Goswami 108 Shri Indirabetiji, Pujya Jiji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Pujyapad</small><b>Goswami 108 Shri Indirabetiji</b><em>Pujya Jiji</em></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/devi-chitralekhaji-bhatt-sound.webp" width="480" height="600" alt="Devi Chitralekhaji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>&nbsp;</small><b>Devi Chitralekhaji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/pujya-jaya-kishori-ji-bhatt-sound.webp" width="480" height="600" alt="Pujya Jaya Kishori Ji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Pujya</small><b>Jaya Kishori Ji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/vrajrajkumarji-mahodayshri-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Vrajrajkumarji Mahodayshri, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Vrajrajkumarji Mahodayshri</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/bhaishri-yagneshbhai-oza-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Bhaishri Yagneshbhai Oza, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Bhaishri Yagneshbhai Oza</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/shyambhai-thakar-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Shyambhai Thakar, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Shyambhai Thakar</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/acharya-shri-mridul-krishna-goswami-ji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Acharya Shri Mridul Krishna Goswami Ji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Mridul Krishna Goswami Ji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/acharya-shri-gaurav-krishna-goswami-ji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Acharya Shri Gaurav Krishna Goswami Ji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Acharya Shri Gaurav Krishna Goswami Ji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/kirit-bhaiji-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Shri Kirit Bhaiji, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Shri Kirit Bhaiji</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/ranchodbhai-acharya-bhatt-sound.webp" width="480" height="600" alt="Param Pujya Ranchodbhai Acharya, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Param Pujya</small><b>Ranchodbhai Acharya</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/kathakars/pujya-pandit-pradeep-ji-mishra-bhatt-sound.webp" width="480" height="600" alt="Pujya Pandit Pradeep Ji Mishra, kathakar served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Pujya Pandit</small><b>Pradeep Ji Mishra</b></figcaption></figure>
     </div>
     <button class="kbtn knav next" type="button" data-dir="1" aria-label="Next kathakars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="krow">
     <button class="kbtn knav prev" type="button" data-dir="-1" aria-label="Previous artists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ktrack" id="atrack" data-flow="-1" tabindex="0" role="region" aria-label="Artists served by Bhatt Sound. Scrolls on its own; drag, swipe or use the arrow keys to move through it.">
-    <figure class="kcard"><div class="kimg"><img src="img/artists/01.jpg" width="480" height="600" alt="Kirtidan Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Kirtidan Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/02.jpg" width="480" height="600" alt="Rahat Fateh Ali Khan" loading="lazy" draggable="false"></div><figcaption><b>Rahat Fateh Ali Khan</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/03.jpg" width="480" height="600" alt="Mayabhai Ahir" loading="lazy" draggable="false"></div><figcaption><b>Mayabhai Ahir</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/04.jpg" width="480" height="600" alt="Sairam Dave" loading="lazy" draggable="false"></div><figcaption><b>Sairam Dave</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/05.jpg" width="480" height="600" alt="Osman Mir" loading="lazy" draggable="false"></div><figcaption><b>Osman Mir</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/06.jpg" width="480" height="600" alt="Rajbha Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Rajbha Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/07.jpg" width="480" height="600" alt="Kinjal Dave" loading="lazy" draggable="false"></div><figcaption><b>Kinjal Dave</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/08.jpg" width="480" height="600" alt="Geetaben Rabari" loading="lazy" draggable="false"></div><figcaption><b>Geetaben Rabari</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/09.jpg" width="480" height="600" alt="Praful Dave" loading="lazy" draggable="false"></div><figcaption><b>Praful Dave</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/10.jpg" width="480" height="600" alt="Devayat Khavad" loading="lazy" draggable="false"></div><figcaption><b>Devayat Khavad</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/11.jpg" width="480" height="600" alt="Jignesh Barot" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Barot</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/12.jpg" width="480" height="600" alt="Narayan Swami" loading="lazy" draggable="false"></div><figcaption><b>Narayan Swami</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/13.jpg" width="480" height="600" alt="Brijraj Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Brijraj Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/14.jpg" width="480" height="600" alt="Aghori Muzik" loading="lazy" draggable="false"></div><figcaption><b>Aghori Muzik</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/15.jpg" width="480" height="600" alt="Alpa Patel" loading="lazy" draggable="false"></div><figcaption><b>Alpa Patel</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/16.jpg" width="480" height="600" alt="Padma Shri Bhikhudan Govindbhai Gadhvi" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Bhikhudan Govindbhai Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/17.jpg" width="480" height="600" alt="Dhirubhai Sarvaiya" loading="lazy" draggable="false"></div><figcaption><b>Dhirubhai Sarvaiya</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/18.jpg" width="480" height="600" alt="Farida Mir" loading="lazy" draggable="false"></div><figcaption><b>Farida Mir</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/19.jpg" width="480" height="600" alt="Hakabha Gadhvi" loading="lazy" draggable="false"></div><figcaption><b>Hakabha Gadhvi</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/20.jpg" width="480" height="600" alt="Padma Shri Hemant Chauhan" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Hemant Chauhan</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/21.jpg" width="480" height="600" alt="Jignesh Kaviraj" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Kaviraj</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/22.jpg" width="480" height="600" alt="Jitu Dwarkawala" loading="lazy" draggable="false"></div><figcaption><b>Jitu Dwarkawala</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/23.jpg" width="480" height="600" alt="Rupali Jagga" loading="lazy" draggable="false"></div><figcaption><b>Rupali Jagga</b></figcaption></figure>
-    <figure class="kcard"><div class="kimg"><img src="img/artists/24.jpg" width="480" height="600" alt="Padma Shri Shahabuddin Rathod" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Shahabuddin Rathod</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/kirtidan-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Kirtidan Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Kirtidan Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/rahat-fateh-ali-khan-bhatt-sound.webp" width="480" height="600" alt="Rahat Fateh Ali Khan, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Rahat Fateh Ali Khan</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/mayabhai-ahir-bhatt-sound.webp" width="480" height="600" alt="Mayabhai Ahir, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Mayabhai Ahir</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/sairam-dave-bhatt-sound.webp" width="480" height="600" alt="Sairam Dave, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Sairam Dave</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/osman-mir-bhatt-sound.webp" width="480" height="600" alt="Osman Mir, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Osman Mir</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/rajbha-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Rajbha Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Rajbha Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/kinjal-dave-bhatt-sound.webp" width="480" height="600" alt="Kinjal Dave, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Kinjal Dave</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/geetaben-rabari-bhatt-sound.webp" width="480" height="600" alt="Geetaben Rabari, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Geetaben Rabari</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/praful-dave-bhatt-sound.webp" width="480" height="600" alt="Praful Dave, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Praful Dave</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/devayat-khavad-bhatt-sound.webp" width="480" height="600" alt="Devayat Khavad, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Devayat Khavad</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/jignesh-barot-bhatt-sound.webp" width="480" height="600" alt="Jignesh Barot, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Barot</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/narayan-swami-bhatt-sound.webp" width="480" height="600" alt="Narayan Swami, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Narayan Swami</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/brijraj-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Brijraj Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Brijraj Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/aghori-muzik-bhatt-sound.webp" width="480" height="600" alt="Aghori Muzik, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Aghori Muzik</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/alpa-patel-bhatt-sound.webp" width="480" height="600" alt="Alpa Patel, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Alpa Patel</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/padma-shri-bhikhudan-govindbhai-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Padma Shri Bhikhudan Govindbhai Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Bhikhudan Govindbhai Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/dhirubhai-sarvaiya-bhatt-sound.webp" width="480" height="600" alt="Dhirubhai Sarvaiya, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Dhirubhai Sarvaiya</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/farida-mir-bhatt-sound.webp" width="480" height="600" alt="Farida Mir, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Farida Mir</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/hakabha-gadhvi-bhatt-sound.webp" width="480" height="600" alt="Hakabha Gadhvi, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Hakabha Gadhvi</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/padma-shri-hemant-chauhan-bhatt-sound.webp" width="480" height="600" alt="Padma Shri Hemant Chauhan, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Hemant Chauhan</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/jignesh-kaviraj-bhatt-sound.webp" width="480" height="600" alt="Jignesh Kaviraj, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Jignesh Kaviraj</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/jitu-dwarkawala-bhatt-sound.webp" width="480" height="600" alt="Jitu Dwarkawala, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Jitu Dwarkawala</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/rupali-jagga-bhatt-sound.webp" width="480" height="600" alt="Rupali Jagga, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><b>Rupali Jagga</b></figcaption></figure>
+    <figure class="kcard"><div class="kimg"><img src="img/artists/padma-shri-shahabuddin-rathod-bhatt-sound.webp" width="480" height="600" alt="Padma Shri Shahabuddin Rathod, artist served by Bhatt Sound" loading="lazy" draggable="false"></div><figcaption><small>Padma Shri</small><b>Shahabuddin Rathod</b></figcaption></figure>
     </div>
     <button class="kbtn knav next" type="button" data-dir="1" aria-label="Next artists"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
@@ -377,7 +402,7 @@
   <div class="wrap">
     <div class="os">
       <div class="year rv"><span>1988</span><small>Daulat Baug, Ajmer, Rajasthan</small>
-        <figure class="ph arch"><img src="img/arch.jpg" width="720" height="406" alt="Archive photograph from 1988: a Bhatt Sound engineer positions the microphone at Daulat Baug, Ajmer" loading="lazy"><figcaption>From our archive: Daulat Baug, Ajmer, 1988</figcaption></figure></div>
+        <figure class="ph arch"><img src="img/arch.webp" width="720" height="406" alt="Archive photograph from 1988: a Bhatt Sound engineer positions the microphone at Daulat Baug, Ajmer" loading="lazy"><figcaption>From our archive: Daulat Baug, Ajmer, 1988</figcaption></figure></div>
       <div class="txt">
         <p class="eyebrow rv">Our story</p>
         <p class="big rv" style="--d:1">A Journey That Began With a Voice.</p>
@@ -431,7 +456,7 @@
 </section>
 
 <section class="band" id="band">
-  <img src="img/audience.jpg" srcset="img/audience-1200.jpg 1200w, img/audience.jpg 2000w" sizes="100vw" alt="A large audience seated on an open ground at night during a programme with sound by Bhatt Sound" id="bandimg" decoding="async" width="2000" height="1333">
+  <img src="img/audience.webp" srcset="img/audience-1200.webp 1200w, img/audience.webp 2000w" sizes="100vw" alt="A large audience seated on an open ground at night during a programme with sound by Bhatt Sound" id="bandimg" loading="lazy" decoding="async" width="2000" height="1333">
   <div class="wrap">
     <p class="eyebrow rv">In front of the stage</p>
     <p class="big rv" style="--d:1">The audience should be dissolved and spellbound.</p>
@@ -450,7 +475,7 @@
   </div>
 </section>
 
-<!-- HOLD: real service photos not received yet; each card has a line illustration for now. To use a real photo, add data-photo="img/services/<file>.jpg" to the <article>. -->
+<!-- HOLD: real service photos not received yet; each card has a line illustration for now. To use a real photo, add data-photo="img/services/<file>.webp" to the <article>. -->
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
@@ -458,49 +483,50 @@
       <h2 class="rv" style="--d:1">Built around katha. Ready for every live event.</h2>
     </div>
     <div class="svc">
-      <article data-photo="img/services/katha.jpg" class="card w rv">
+      <article data-photo="img/services/katha.webp" class="card w rv">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 204h260"/><rect x="70" y="160" width="180" height="30" rx="4"/><path d="M92 190v14M228 190v14"/><path d="M100 160v-34q0-14 14-14h92q14 0 14 14v34"/><path d="M58 160V72M262 160V72"/><path d="M48 72h224M58 72q102-84 204 0"/><path d="M160 30V16M153 30h14l-3-9h-8z"/><path d="M58 80l12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10"/><path d="M146 158l28-24M174 158l-28-24"/><path d="M138 134q22-10 22 0q0-10 22 0"/><path d="M122 160q-8-38 8-58M198 160q8-38-8-58"/><circle cx="131" cy="99" r="5"/><circle cx="189" cy="99" r="5"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="pulse" cx="32" cy="24" r="20"/><circle class="pulse b" cx="32" cy="24" r="20"/><rect x="25" y="8" width="14" height="28" rx="7" fill="var(--bg)"/><path d="M18 28a14 14 0 0 0 28 0M32 42v12M22 56h20"/></svg>
         <span class="tag">Our speciality</span>
         <h3>Katha &amp; Spiritual Discourses</h3>
         <p>Spoken words, expression and music, supported so the kathakar's voice and the emotional character of the programme reach the whole gathering.</p>
+        <a class="card-more" href="katha-sound-system/">Katha sound in detail <span aria-hidden="true">→</span></a>
       </article>
-      <article data-photo="img/services/bhajan.jpg" class="card w rv" style="--d:1">
+      <article data-photo="img/services/bhajan.webp" class="card w rv" style="--d:1">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 204h280"/><rect x="34" y="128" width="150" height="62" rx="5"/><path d="M34 128l10-46h130l10 46"/><path d="M58 82l-6 46M84 82l-4 46M110 82v46M136 82l4 46M160 82l6 46"/><path d="M44 146h130"/><path d="M56 146v18M68 146v18M80 146v18M92 146v18M104 146v18M116 146v18M128 146v18M140 146v18M152 146v18M164 146v18"/><ellipse cx="226" cy="122" rx="26" ry="8"/><path d="M200 122q-4 52 26 64q30-12 26-64"/><ellipse cx="280" cy="144" rx="22" ry="7"/><path d="M258 144q0 40 22 46q22-6 22-46"/><circle cx="226" cy="122" r="7"/><path d="M240 50a12 12 0 1 0 0.1 0M276 58a12 12 0 1 0 0.1 0M240 62q18 14 36 4"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v6"/><g class="swing"><path d="M32 12c-11 0-15 9-15 20v10h30V32c0-11-4-20-15-20z"/><path d="M13 42h38"/><circle cx="32" cy="50" r="4"/></g></svg>
         <span class="tag">Devotional &amp; folk</span>
         <h3>Bhajans, Lok Sangeet &amp; Dayro</h3>
         <p>Devotional music and Saurashtra's folk traditions, with the same care for the singer's voice.</p>
       </article>
-      <article data-photo="img/services/concert.jpg" class="card rv" style="--d:2">
+      <article data-photo="img/services/concert.webp" class="card rv" style="--d:2">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 204h288"/><path d="M16 24h288M16 34h288M16 24l12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10 12 10 12-10"/><path d="M110 34l-30 120M150 34l-6 120M190 34l10 120M230 34l36 120" stroke-dasharray="3 6"/><rect x="104" y="34" width="12" height="10" rx="2"/><rect x="144" y="34" width="12" height="10" rx="2"/><rect x="184" y="34" width="12" height="10" rx="2"/><rect x="224" y="34" width="12" height="10" rx="2"/><path d="M24 52h52l-4 18H28zM28 72h44l-4 18H32zM32 92h36l-3 18H35zM35 112h30l-2 18H37z"/><path d="M296 52h-52l4 18h40zM292 72h-44l4 18h36zM288 92h-36l3 18h30zM285 112h-30l2 18h26z"/><path d="M160 204v-66"/><path d="M146 204h28"/><rect x="154" y="112" width="12" height="22" rx="6"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="32" height="52" rx="4"/><circle class="thump" cx="32" cy="40" r="10"/><circle cx="32" cy="40" r="3" fill="currentColor"/><circle cx="32" cy="18" r="4"/></svg>
         <span class="tag">Live music</span>
         <h3>Concerts &amp; Live Music</h3>
         <p>Speech clarity, music power and presentation, without distortion.</p>
       </article>
-      <article data-photo="img/services/corporate.jpg" class="card rv">
+      <article data-photo="img/services/corporate.webp" class="card rv">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 204h280"/><rect x="64" y="26" width="192" height="108" rx="5"/><path d="M84 112l30-30 26 18 34-40 30 26 28-20"/><path d="M160 134v16"/><path d="M118 204l8-56h68l8 56z"/><path d="M126 160h68"/><path d="M180 148q6-24-8-34"/><circle cx="170" cy="112" r="4"/><path d="M36 204v-24h22v24M262 204v-24h22v24M30 180h34M256 180h34"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 32h6l4-14 6 28 6-36 6 40 6-30 5 18 4-6h9" stroke-dasharray="190" stroke-dashoffset="190"><animate attributeName="stroke-dashoffset" values="190;0;0;-190" keyTimes="0;.45;.6;1" dur="3.4s" repeatCount="indefinite"/></path></svg>
         <span class="tag">Speech</span>
         <h3>Corporate Events &amp; Conferences</h3>
         <p>Every word understood without ambiguity, and never harsh on the listener.</p>
       </article>
-      <article data-photo="img/services/political.jpg" class="card rv" style="--d:1">
+      <article data-photo="img/services/political.webp" class="card rv" style="--d:1">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 206h280"/><path d="M160 196V54"/><path d="M160 64l-62-22v44zM160 64l62-22v44z"/><path d="M84 46q-16 18 0 36M70 36q-26 28 0 56M236 46q16 18 0 36M250 36q26 28 0 56"/><path d="M152 28h16M156 28V16l14 6-14 6"/><circle cx="40" cy="176" r="9"/><circle cx="72" cy="172" r="9"/><circle cx="104" cy="178" r="9"/><circle cx="216" cy="178" r="9"/><circle cx="248" cy="172" r="9"/><circle cx="280" cy="176" r="9"/><path d="M26 204q14-22 28 0M58 204q14-22 28 0M90 204q14-22 28 0M202 204q14-22 28 0M234 204q14-22 28 0M266 204q14-22 28 0"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26v12h8l16 12V14L16 26H8z"/><path class="wv" d="M40 24a11 11 0 0 1 0 16"/><path class="wv" d="M46 17a21 21 0 0 1 0 30"/><path class="wv" d="M52 11a30 30 0 0 1 0 42"/></svg>
         <span class="tag">Public address</span>
         <h3>Political Rallies &amp; Public Meetings</h3>
         <p>A message that has to reach the whole ground, clearly.</p>
       </article>
-      <article data-photo="img/services/wedding.jpg" class="card w rv" style="--d:2">
+      <article data-photo="img/services/wedding.webp" class="card w rv" style="--d:2">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 204h272"/><path d="M66 204V82M254 204V82M106 204V98M214 204V98"/><path d="M56 82q104-70 208 0"/><path d="M56 82h208"/><path d="M66 92q20 18 40 0q20 18 40 0q14 12 28 0q20 18 40 0q20 18 40 0"/><path d="M160 26V12M153 26h14l-3-9h-8z"/><path d="M134 204h52l-6-14h-40z"/><path d="M160 186q-14-14 0-34q14 18 0 34z"/><path d="M98 204q-6-20 8-26q14 6 8 26M206 204q-6-20 8-26q14 6 8 26"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="flick" d="M32 8c7 9 9 14 9 19a9 9 0 0 1-18 0c0-5 2-10 9-19z"/><path d="M10 40h44c0 9-9 16-22 16S10 49 10 40z"/></svg>
         <span class="tag">Family occasions</span>
         <h3>Weddings &amp; Private Celebrations</h3>
         <p>The right sound for the occasions that matter most to a family.</p>
       </article>
-      <article data-photo="img/services/fairs.jpg" class="card w rv">
+      <article data-photo="img/services/fairs.webp" class="card w rv">
         <svg class="card-art" viewBox="0 0 320 220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 206h288"/><circle cx="98" cy="104" r="62"/><circle cx="98" cy="104" r="10"/><path d="M98 42v124M36 104h124M54 60l88 88M142 60l-88 88"/><path d="M98 104l-34 102M98 104l34 102"/><circle cx="98" cy="38" r="7"/><circle cx="160" cy="104" r="7"/><circle cx="36" cy="104" r="7"/><circle cx="142" cy="60" r="7"/><circle cx="54" cy="60" r="7"/><path d="M186 206l46-96 46 96zM232 110V92l16 6-16 6"/><path d="M214 206l18-40 18 40"/><path d="M170 34q70 34 140 0"/><path d="M182 40l6 14 8-10M210 50l6 14 8-12M244 52l6 14 8-14M276 46l6 12 8-14"/></svg>
         <svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54h48M14 54V30l18-18 18 18v24M32 12V5M32 5l8 3-8 3"/><path d="M26 54V40a6 6 0 0 1 12 0v14"/></svg>
         <span class="tag">Open grounds</span>
@@ -518,10 +544,11 @@
       <p class="eyebrow rv">In their words</p>
       <h2 class="rv" style="--d:1">Testimonials</h2>
     </div>
-    <div class="vgrid">
-      <figure class="vcard rv"><div class="vframe"><video src="media/testimonials/testimonial-1.mp4" poster="media/testimonials/testimonial-1.jpg" preload="none" playsinline controls width="732" height="412"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-1.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Sadguru Swami Shri Nityaswarupdasji"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>01</b>Sadguru Swami Shri Nityaswarupdasji</figcaption></figure>
-      <figure class="vcard rv" style="--d:1"><div class="vframe"><video src="media/testimonials/testimonial-2.mp4" poster="media/testimonials/testimonial-2.jpg" preload="none" playsinline controls width="736" height="414"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-2.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Bhaishri Rameshbhai Oza"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>02</b>Bhaishri Rameshbhai Oza</figcaption></figure>
-      <figure class="vcard rv" style="--d:2"><div class="vframe"><video src="media/testimonials/testimonial-3.mp4" poster="media/testimonials/testimonial-3.jpg" preload="none" playsinline controls width="694" height="390"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-3.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial 3"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>03</b>Testimonial</figcaption></figure>
+    <div class="vgrid four">
+      <figure class="vcard rv"><div class="vframe"><video src="media/testimonials/testimonial-1.mp4" data-poster="media/testimonials/testimonial-1.webp" preload="none" playsinline controls width="732" height="412"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-1.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Sadguru Swami Shri Nityaswarupdasji"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>01</b>Param Pujya Sadguru Swami Shri Nityaswarupdasji</figcaption></figure>
+      <figure class="vcard rv" style="--d:1"><div class="vframe"><video src="media/testimonials/testimonial-4.mp4" data-poster="media/testimonials/testimonial-4.webp" preload="none" playsinline controls width="904" height="508"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-4.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Sadguru Swami Shri Nityaswarupdasji"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>02</b>Param Pujya Sadguru Swami Shri Nityaswarupdasji</figcaption></figure>
+      <figure class="vcard rv" style="--d:2"><div class="vframe"><video src="media/testimonials/testimonial-2.mp4" data-poster="media/testimonials/testimonial-2.webp" preload="none" playsinline controls width="736" height="414"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-2.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Bhaishri Rameshbhai Oza"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>03</b>Param Pujya Bhaishri Rameshbhai Oza</figcaption></figure>
+      <figure class="vcard rv" style="--d:3"><div class="vframe"><video src="media/testimonials/testimonial-3.mp4" data-poster="media/testimonials/testimonial-3.webp" preload="none" playsinline controls width="694" height="390"><track kind="captions" srclang="en" label="English" src="media/testimonials/testimonial-3.en.vtt" default></video><button class="vplay" type="button" aria-label="Play testimonial: Param Pujya Anandnathji Bapu"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div><figcaption><b>04</b>Param Pujya Anandnathji Bapu</figcaption></figure>
     </div>
   </div>
 </section>
@@ -536,75 +563,83 @@
       <p class="tag rv" id="galcount"></p>
     </div>
     <div class="ggrid" id="ggrid">
-      <figure class="gitem"><a href="img/gallery/full/g66.jpg" data-cap="Kaushik Bhatt with Shri Narendra Modi"><img src="img/gallery/thumb/g66.jpg" alt="Kaushik Bhatt with Shri Narendra Modi, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Kaushik Bhatt with Shri Narendra Modi</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g67.jpg" data-cap="Rahat Fateh Ali Khan live · 2013"><img src="img/gallery/thumb/g67.jpg" alt="Rahat Fateh Ali Khan live, with sound by Bhatt Sound, 2013" loading="lazy" decoding="async"></a><figcaption>Rahat Fateh Ali Khan live<span>2013</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g68.jpg" data-cap="A felicitation on stage"><img src="img/gallery/thumb/g68.jpg" alt="A felicitation on stage, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>A felicitation on stage</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g69.jpg" data-cap="A welcome at the airport"><img src="img/gallery/thumb/g69.jpg" alt="A welcome at the airport, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>A welcome at the airport</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g01.jpg" data-cap="The pandal · 2024"><img src="img/gallery/thumb/g01.jpg" alt="The pandal, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>The pandal<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g02.jpg" data-cap="Line arrays on stage · 2024"><img src="img/gallery/thumb/g02.jpg" alt="Line arrays on stage, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Line arrays on stage<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g03.jpg" data-cap="The stage · 2023"><img src="img/gallery/thumb/g03.jpg" alt="The stage, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>The stage<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g04.jpg" data-cap="A full pandal"><img src="img/gallery/thumb/g04.jpg" alt="A full pandal, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>A full pandal</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g05.jpg" data-cap="At the mixing console · 2024"><img src="img/gallery/thumb/g05.jpg" alt="At the mixing console, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>At the mixing console<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g06.jpg" data-cap="Performer and audience · 2026"><img src="img/gallery/thumb/g06.jpg" alt="Performer and audience, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>Performer and audience<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g07.jpg" data-cap="The audience · 2023"><img src="img/gallery/thumb/g07.jpg" alt="The audience, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>The audience<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g08.jpg" data-cap="On the vyaspeeth"><img src="img/gallery/thumb/g08.jpg" alt="On the vyaspeeth, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g09.jpg" data-cap="Stage programme · 2023"><img src="img/gallery/thumb/g09.jpg" alt="Stage programme, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Stage programme<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g10.jpg" data-cap="The crew with the system · 2024"><img src="img/gallery/thumb/g10.jpg" alt="The crew with the system, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>The crew with the system<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g11.jpg" data-cap="Evening programme · 2023"><img src="img/gallery/thumb/g11.jpg" alt="Evening programme, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Evening programme<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g12.jpg" data-cap="At the microphone"><img src="img/gallery/thumb/g12.jpg" alt="At the microphone, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the microphone</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g13.jpg" data-cap="The crew on stage · 2025"><img src="img/gallery/thumb/g13.jpg" alt="The crew on stage, with sound by Bhatt Sound, 2025" loading="lazy" decoding="async"></a><figcaption>The crew on stage<span>2025</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g14.jpg" data-cap="Behind the console · 2015"><img src="img/gallery/thumb/g14.jpg" alt="Behind the console, with sound by Bhatt Sound, 2015" loading="lazy" decoding="async"></a><figcaption>Behind the console<span>2015</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g15.jpg" data-cap="The audience · 2026"><img src="img/gallery/thumb/g15.jpg" alt="The audience, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>The audience<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g16.jpg" data-cap="Harmonium and voice"><img src="img/gallery/thumb/g16.jpg" alt="Harmonium and voice, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Harmonium and voice</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g17.jpg" data-cap="At the console · 2024"><img src="img/gallery/thumb/g17.jpg" alt="At the console, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>At the console<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g18.jpg" data-cap="On the vyaspeeth · 2023"><img src="img/gallery/thumb/g18.jpg" alt="On the vyaspeeth, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g19.jpg" data-cap="The venue · 2026"><img src="img/gallery/thumb/g19.jpg" alt="The venue, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>The venue<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g20.jpg" data-cap="Katha"><img src="img/gallery/thumb/g20.jpg" alt="Katha, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g21.jpg" data-cap="The crew · 2025"><img src="img/gallery/thumb/g21.jpg" alt="The crew, with sound by Bhatt Sound, 2025" loading="lazy" decoding="async"></a><figcaption>The crew<span>2025</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g22.jpg" data-cap="Venue entrance · 2023"><img src="img/gallery/thumb/g22.jpg" alt="Venue entrance, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Venue entrance<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g23.jpg" data-cap="Felicitation · 2024"><img src="img/gallery/thumb/g23.jpg" alt="Felicitation, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g24.jpg" data-cap="Katha"><img src="img/gallery/thumb/g24.jpg" alt="Katha, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g25.jpg" data-cap="Front-of-house desk · 2014"><img src="img/gallery/thumb/g25.jpg" alt="Front-of-house desk, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Front-of-house desk<span>2014</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g26.jpg" data-cap="On stage · 2026"><img src="img/gallery/thumb/g26.jpg" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g27.jpg" data-cap="At the console · 2025"><img src="img/gallery/thumb/g27.jpg" alt="At the console, with sound by Bhatt Sound, 2025" loading="lazy" decoding="async"></a><figcaption>At the console<span>2025</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g28.jpg" data-cap="Bansuri"><img src="img/gallery/thumb/g28.jpg" alt="Bansuri, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Bansuri</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g29.jpg" data-cap="The stage · 2023"><img src="img/gallery/thumb/g29.jpg" alt="The stage, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>The stage<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g30.jpg" data-cap="At the console · 2015"><img src="img/gallery/thumb/g30.jpg" alt="At the console, with sound by Bhatt Sound, 2015" loading="lazy" decoding="async"></a><figcaption>At the console<span>2015</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g31.jpg" data-cap="The audience · 2026"><img src="img/gallery/thumb/g31.jpg" alt="The audience, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>The audience<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g32.jpg" data-cap="At the podium"><img src="img/gallery/thumb/g32.jpg" alt="At the podium, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the podium</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g33.jpg" data-cap="On stage · 2026"><img src="img/gallery/thumb/g33.jpg" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g34.jpg" data-cap="Rigging the pandal · 2024"><img src="img/gallery/thumb/g34.jpg" alt="Rigging the pandal, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Rigging the pandal<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g35.jpg" data-cap="Felicitation · 2023"><img src="img/gallery/thumb/g35.jpg" alt="Felicitation, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g36.jpg" data-cap="Pravachan"><img src="img/gallery/thumb/g36.jpg" alt="Pravachan, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Pravachan</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g37.jpg" data-cap="Public address · 2015"><img src="img/gallery/thumb/g37.jpg" alt="Public address, with sound by Bhatt Sound, 2015" loading="lazy" decoding="async"></a><figcaption>Public address<span>2015</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g38.jpg" data-cap="Felicitation · 2024"><img src="img/gallery/thumb/g38.jpg" alt="Felicitation, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g39.jpg" data-cap="At the podium · 2026"><img src="img/gallery/thumb/g39.jpg" alt="At the podium, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>At the podium<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g40.jpg" data-cap="Lok sangeet"><img src="img/gallery/thumb/g40.jpg" alt="Lok sangeet, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Lok sangeet</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g41.jpg" data-cap="On the grounds · 2024"><img src="img/gallery/thumb/g41.jpg" alt="On the grounds, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>On the grounds<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g42.jpg" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g42.jpg" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g43.jpg" data-cap="Felicitation · 2024"><img src="img/gallery/thumb/g43.jpg" alt="Felicitation, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g44.jpg" data-cap="Public address"><img src="img/gallery/thumb/g44.jpg" alt="Public address, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Public address</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g45.jpg" data-cap="Felicitation · 2026"><img src="img/gallery/thumb/g45.jpg" alt="Felicitation, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g46.jpg" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g46.jpg" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g47.jpg" data-cap="Felicitation · 2023"><img src="img/gallery/thumb/g47.jpg" alt="Felicitation, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g48.jpg" data-cap="At the podium"><img src="img/gallery/thumb/g48.jpg" alt="At the podium, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the podium</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g49.jpg" data-cap="On the vyaspeeth · 2026"><img src="img/gallery/thumb/g49.jpg" alt="On the vyaspeeth, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g50.jpg" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g50.jpg" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g51.jpg" data-cap="Live on television · 2023"><img src="img/gallery/thumb/g51.jpg" alt="Live on television, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g52.jpg" data-cap="Pravachan"><img src="img/gallery/thumb/g52.jpg" alt="Pravachan, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Pravachan</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g53.jpg" data-cap="At the podium · 2026"><img src="img/gallery/thumb/g53.jpg" alt="At the podium, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>At the podium<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g54.jpg" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g54.jpg" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g55.jpg" data-cap="On stage · 2026"><img src="img/gallery/thumb/g55.jpg" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g56.jpg" data-cap="The gathering"><img src="img/gallery/thumb/g56.jpg" alt="The gathering, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>The gathering</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g57.jpg" data-cap="At the console · 2023"><img src="img/gallery/thumb/g57.jpg" alt="At the console, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>At the console<span>2023</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g58.jpg" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g58.jpg" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g59.jpg" data-cap="On stage · 2026"><img src="img/gallery/thumb/g59.jpg" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g60.jpg" data-cap="At the microphone"><img src="img/gallery/thumb/g60.jpg" alt="At the microphone, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the microphone</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g61.jpg" data-cap="Puja on site · 2024"><img src="img/gallery/thumb/g61.jpg" alt="Puja on site, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Puja on site<span>2024</span></figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g62.jpg" data-cap="On the vyaspeeth"><img src="img/gallery/thumb/g62.jpg" alt="On the vyaspeeth, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g63.jpg" data-cap="On the vyaspeeth"><img src="img/gallery/thumb/g63.jpg" alt="On the vyaspeeth, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g64.jpg" data-cap="Felicitation"><img src="img/gallery/thumb/g64.jpg" alt="Felicitation, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Felicitation</figcaption></figure>
-      <figure class="gitem"><a href="img/gallery/full/g65.jpg" data-cap="Felicitation"><img src="img/gallery/thumb/g65.jpg" alt="Felicitation, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Felicitation</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g66.webp" data-cap="Kaushik Bhatt with Shri Narendra Modi"><img src="img/gallery/thumb/g66.webp" alt="Kaushik Bhatt with Shri Narendra Modi, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Kaushik Bhatt with Shri Narendra Modi</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g70.webp" data-cap="At the console"><img src="img/gallery/thumb/g70.webp" alt="At the console, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the console</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g71.webp" data-cap="At the mixing console"><img src="img/gallery/thumb/g71.webp" alt="At the mixing console, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the mixing console</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g72.webp" data-cap="The team at the console"><img src="img/gallery/thumb/g72.webp" alt="The team at the console, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>The team at the console</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g73.webp" data-cap="On stage"><img src="img/gallery/thumb/g73.webp" alt="On stage, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On stage</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g74.webp" data-cap="Katha"><img src="img/gallery/thumb/g74.webp" alt="Katha, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g75.webp" data-cap="Katha"><img src="img/gallery/thumb/g75.webp" alt="Katha, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g76.webp" data-cap="Katha and the audience"><img src="img/gallery/thumb/g76.webp" alt="Katha and the audience, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha and the audience</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g77.webp" data-cap="On stage"><img src="img/gallery/thumb/g77.webp" alt="On stage, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On stage</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g67.webp" data-cap="Rahat Fateh Ali Khan live · 2013"><img src="img/gallery/thumb/g67.webp" alt="Rahat Fateh Ali Khan live, with sound by Bhatt Sound, 2013" loading="lazy" decoding="async"></a><figcaption>Rahat Fateh Ali Khan live<span>2013</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g68.webp" data-cap="A felicitation on stage"><img src="img/gallery/thumb/g68.webp" alt="A felicitation on stage, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>A felicitation on stage</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g69.webp" data-cap="A welcome at the airport"><img src="img/gallery/thumb/g69.webp" alt="A welcome at the airport, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>A welcome at the airport</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g01.webp" data-cap="The pandal · 2024"><img src="img/gallery/thumb/g01.webp" alt="The pandal, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>The pandal<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g02.webp" data-cap="Line arrays on stage · 2024"><img src="img/gallery/thumb/g02.webp" alt="Line arrays on stage, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Line arrays on stage<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g03.webp" data-cap="The stage · 2023"><img src="img/gallery/thumb/g03.webp" alt="The stage, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>The stage<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g04.webp" data-cap="A full pandal"><img src="img/gallery/thumb/g04.webp" alt="A full pandal, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>A full pandal</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g05.webp" data-cap="At the mixing console · 2024"><img src="img/gallery/thumb/g05.webp" alt="At the mixing console, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>At the mixing console<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g06.webp" data-cap="Performer and audience · 2026"><img src="img/gallery/thumb/g06.webp" alt="Performer and audience, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>Performer and audience<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g07.webp" data-cap="The audience · 2023"><img src="img/gallery/thumb/g07.webp" alt="The audience, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>The audience<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g08.webp" data-cap="On the vyaspeeth"><img src="img/gallery/thumb/g08.webp" alt="On the vyaspeeth, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g09.webp" data-cap="Stage programme · 2023"><img src="img/gallery/thumb/g09.webp" alt="Stage programme, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Stage programme<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g10.webp" data-cap="The crew with the system · 2024"><img src="img/gallery/thumb/g10.webp" alt="The crew with the system, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>The crew with the system<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g11.webp" data-cap="Evening programme · 2023"><img src="img/gallery/thumb/g11.webp" alt="Evening programme, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Evening programme<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g12.webp" data-cap="At the microphone"><img src="img/gallery/thumb/g12.webp" alt="At the microphone, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the microphone</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g13.webp" data-cap="The crew on stage · 2025"><img src="img/gallery/thumb/g13.webp" alt="The crew on stage, with sound by Bhatt Sound, 2025" loading="lazy" decoding="async"></a><figcaption>The crew on stage<span>2025</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g14.webp" data-cap="Behind the console · 2015"><img src="img/gallery/thumb/g14.webp" alt="Behind the console, with sound by Bhatt Sound, 2015" loading="lazy" decoding="async"></a><figcaption>Behind the console<span>2015</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g15.webp" data-cap="The audience · 2026"><img src="img/gallery/thumb/g15.webp" alt="The audience, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>The audience<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g16.webp" data-cap="Harmonium and voice"><img src="img/gallery/thumb/g16.webp" alt="Harmonium and voice, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Harmonium and voice</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g17.webp" data-cap="At the console · 2024"><img src="img/gallery/thumb/g17.webp" alt="At the console, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>At the console<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g18.webp" data-cap="On the vyaspeeth · 2023"><img src="img/gallery/thumb/g18.webp" alt="On the vyaspeeth, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g19.webp" data-cap="The venue · 2026"><img src="img/gallery/thumb/g19.webp" alt="The venue, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>The venue<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g20.webp" data-cap="Katha"><img src="img/gallery/thumb/g20.webp" alt="Katha, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g21.webp" data-cap="The crew · 2025"><img src="img/gallery/thumb/g21.webp" alt="The crew, with sound by Bhatt Sound, 2025" loading="lazy" decoding="async"></a><figcaption>The crew<span>2025</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g22.webp" data-cap="Venue entrance · 2023"><img src="img/gallery/thumb/g22.webp" alt="Venue entrance, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Venue entrance<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g23.webp" data-cap="Felicitation · 2024"><img src="img/gallery/thumb/g23.webp" alt="Felicitation, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g24.webp" data-cap="Katha"><img src="img/gallery/thumb/g24.webp" alt="Katha, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Katha</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g25.webp" data-cap="Front-of-house desk · 2014"><img src="img/gallery/thumb/g25.webp" alt="Front-of-house desk, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Front-of-house desk<span>2014</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g26.webp" data-cap="On stage · 2026"><img src="img/gallery/thumb/g26.webp" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g27.webp" data-cap="At the console · 2025"><img src="img/gallery/thumb/g27.webp" alt="At the console, with sound by Bhatt Sound, 2025" loading="lazy" decoding="async"></a><figcaption>At the console<span>2025</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g28.webp" data-cap="Bansuri"><img src="img/gallery/thumb/g28.webp" alt="Bansuri, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Bansuri</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g29.webp" data-cap="The stage · 2023"><img src="img/gallery/thumb/g29.webp" alt="The stage, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>The stage<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g30.webp" data-cap="At the console · 2015"><img src="img/gallery/thumb/g30.webp" alt="At the console, with sound by Bhatt Sound, 2015" loading="lazy" decoding="async"></a><figcaption>At the console<span>2015</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g31.webp" data-cap="The audience · 2026"><img src="img/gallery/thumb/g31.webp" alt="The audience, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>The audience<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g32.webp" data-cap="At the podium"><img src="img/gallery/thumb/g32.webp" alt="At the podium, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the podium</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g33.webp" data-cap="On stage · 2026"><img src="img/gallery/thumb/g33.webp" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g34.webp" data-cap="Rigging the pandal · 2024"><img src="img/gallery/thumb/g34.webp" alt="Rigging the pandal, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Rigging the pandal<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g35.webp" data-cap="Felicitation · 2023"><img src="img/gallery/thumb/g35.webp" alt="Felicitation, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g36.webp" data-cap="Pravachan"><img src="img/gallery/thumb/g36.webp" alt="Pravachan, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Pravachan</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g37.webp" data-cap="Public address · 2015"><img src="img/gallery/thumb/g37.webp" alt="Public address, with sound by Bhatt Sound, 2015" loading="lazy" decoding="async"></a><figcaption>Public address<span>2015</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g38.webp" data-cap="Felicitation · 2024"><img src="img/gallery/thumb/g38.webp" alt="Felicitation, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g39.webp" data-cap="At the podium · 2026"><img src="img/gallery/thumb/g39.webp" alt="At the podium, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>At the podium<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g40.webp" data-cap="Lok sangeet"><img src="img/gallery/thumb/g40.webp" alt="Lok sangeet, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Lok sangeet</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g41.webp" data-cap="On the grounds · 2024"><img src="img/gallery/thumb/g41.webp" alt="On the grounds, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>On the grounds<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g42.webp" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g42.webp" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g43.webp" data-cap="Felicitation · 2024"><img src="img/gallery/thumb/g43.webp" alt="Felicitation, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g44.webp" data-cap="Public address"><img src="img/gallery/thumb/g44.webp" alt="Public address, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Public address</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g45.webp" data-cap="Felicitation · 2026"><img src="img/gallery/thumb/g45.webp" alt="Felicitation, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g46.webp" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g46.webp" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g47.webp" data-cap="Felicitation · 2023"><img src="img/gallery/thumb/g47.webp" alt="Felicitation, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Felicitation<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g48.webp" data-cap="Kokilaben Dhirubhai Ambani"><img src="img/gallery/thumb/g48.webp" alt="Kokilaben Dhirubhai Ambani at the podium, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Kokilaben Dhirubhai Ambani</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g49.webp" data-cap="On the vyaspeeth · 2026"><img src="img/gallery/thumb/g49.webp" alt="On the vyaspeeth, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g50.webp" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g50.webp" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g51.webp" data-cap="Live on television · 2023"><img src="img/gallery/thumb/g51.webp" alt="Live on television, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g52.webp" data-cap="Pravachan"><img src="img/gallery/thumb/g52.webp" alt="Pravachan, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Pravachan</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g53.webp" data-cap="At the podium · 2026"><img src="img/gallery/thumb/g53.webp" alt="At the podium, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>At the podium<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g54.webp" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g54.webp" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g55.webp" data-cap="On stage · 2026"><img src="img/gallery/thumb/g55.webp" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g56.webp" data-cap="The gathering"><img src="img/gallery/thumb/g56.webp" alt="The gathering, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>The gathering</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g57.webp" data-cap="At the console · 2023"><img src="img/gallery/thumb/g57.webp" alt="At the console, with sound by Bhatt Sound, 2023" loading="lazy" decoding="async"></a><figcaption>At the console<span>2023</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g58.webp" data-cap="Live on television · 2014"><img src="img/gallery/thumb/g58.webp" alt="Live on television, with sound by Bhatt Sound, 2014" loading="lazy" decoding="async"></a><figcaption>Live on television<span>2014</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g59.webp" data-cap="On stage · 2026"><img src="img/gallery/thumb/g59.webp" alt="On stage, with sound by Bhatt Sound, 2026" loading="lazy" decoding="async"></a><figcaption>On stage<span>2026</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g60.webp" data-cap="At the microphone"><img src="img/gallery/thumb/g60.webp" alt="At the microphone, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>At the microphone</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g61.webp" data-cap="Puja on site · 2024"><img src="img/gallery/thumb/g61.webp" alt="Puja on site, with sound by Bhatt Sound, 2024" loading="lazy" decoding="async"></a><figcaption>Puja on site<span>2024</span></figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g62.webp" data-cap="On the vyaspeeth"><img src="img/gallery/thumb/g62.webp" alt="On the vyaspeeth, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g63.webp" data-cap="On the vyaspeeth"><img src="img/gallery/thumb/g63.webp" alt="On the vyaspeeth, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>On the vyaspeeth</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g64.webp" data-cap="Felicitation"><img src="img/gallery/thumb/g64.webp" alt="Felicitation, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Felicitation</figcaption></figure>
+      <figure class="gitem"><a href="img/gallery/full/g65.webp" data-cap="Felicitation"><img src="img/gallery/thumb/g65.webp" alt="Felicitation, with sound by Bhatt Sound" loading="lazy" decoding="async"></a><figcaption>Felicitation</figcaption></figure>
     </div>
     <div class="gmore"><button class="btn ghost" type="button" id="gmore">See more photos</button></div>
   </div>
@@ -787,13 +822,13 @@
       </div>
       <nav class="fcol" aria-label="Footer">
         <p class="fh">Explore</p>
-        <a href="#ourstory">Our Story</a><a href="#voices">Kathakars</a><a href="#belief">Our Belief</a><a href="#story">The Craft</a><a href="#services">Services</a><a href="#team">Why Bhatt Sound</a><a href="#presence">Our Presence</a><a href="#gallery">Our Work</a><a href="australia/">Bhatt Sound Australia</a><a href="#contact">Enquire</a>
+        <a href="#ourstory">Our Story</a><a href="#voices">Kathakars</a><a href="#belief">Our Belief</a><a href="#story">The Craft</a><a href="#services">Services</a><a href="katha-sound-system/">Katha sound</a><a href="#team">Why Bhatt Sound</a><a href="#presence">Our Presence</a><a href="#gallery">Our Work</a><a href="australia/">Bhatt Sound Australia</a><a href="#contact">Enquire</a>
       </nav>
     </div>
     <div class="bot">
       <span lang="sa">॥ सुखस्य मूलं धर्मः ॥</span>
       <span>© Bhatt Sound. All rights reserved.</span>
-      <span class="credits"><span>Content &amp; graphics by <a href="https://chitragyaproductions.com/" target="_blank" rel="noopener">Chitragya Productions</a></span><i aria-hidden="true">·</i><span>Designed &amp; developed by <a href="https://jaimin-trivedi.vercel.app/" target="_blank" rel="noopener">Jaimin Trivedi</a></span></span>
+      <span class="credits"><span>Content &amp; graphics by <a href="https://chitragyaproductions.com/" target="_blank" rel="noopener">Chitragya Productions</a></span><i aria-hidden="true">·</i><span class="dev">Designed &amp; developed by <a class="dev-name" href="https://jaimin-trivedi.vercel.app/" target="_blank" rel="noopener" aria-describedby="devcard">Jaimin Trivedi</a><span class="dev-card" id="devcard" role="tooltip"><img src="img/jaimin-trivedi-website-designer.webp" width="96" height="96" alt="Jaimin Trivedi, designer and developer of this website" loading="lazy" decoding="async"><span class="dev-txt"><b>Jaimin Trivedi</b><small>Designed, developed and built this website</small><a href="https://jaimin-trivedi.vercel.app/" target="_blank" rel="noopener">View portfolio <span aria-hidden="true">→</span></a></span></span></span></span>
     </div>
   </div>
 </footer>
@@ -809,8 +844,6 @@
 </div>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="assets/js/world-dots.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

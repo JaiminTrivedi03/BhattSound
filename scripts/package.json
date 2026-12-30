@@ -1,0 +1,11 @@
+{
+  "name": "bhattsound-build",
+  "private": true,
+  "type": "module",
+  "description": "Build tools for publishing bhattsound.com (minify, inline CSS). Not part of the website.",
+  "dependencies": {
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.27.0",
+    "terser": "^5.36.0"
+  }
+}
