@@ -882,3 +882,9 @@ a.pin span{cursor:pointer}
 .card.au-rent.has-photo{background:linear-gradient(90deg,rgba(23,11,14,.86) 0%,rgba(23,11,14,.6) 34%,rgba(23,11,14,.12) 66%,rgba(23,11,14,0) 100%),var(--photo) center 45%/cover!important}
 @media(max-width:600px){.card.au-rent{display:flex;flex-direction:column;justify-content:flex-end}.card.au-rent.has-photo{min-height:420px;background:linear-gradient(180deg,rgba(23,11,14,.05) 0%,rgba(23,11,14,.35) 45%,rgba(23,11,14,.88) 100%),var(--photo) 40% center/cover!important}}
 
+/* Dec 30: About block fits one screen (smaller disc and heading) */
+.disc{width:clamp(150px,15vw,210px);margin:clamp(18px,2vw,28px) 0 clamp(24px,2.6vw,36px)}
+.disc-label b{font-size:clamp(2rem,2.8vw,2.7rem)}
+.about-rings{top:clamp(115px,12vw,165px)}
+.about-h{font-size:clamp(1.8rem,3.4vw,3.1rem)!important;max-width:none!important;line-height:1.06}
+@media(max-width:600px){.about-h{font-size:clamp(1.7rem,7.4vw,2.1rem)!important}}
