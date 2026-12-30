@@ -9,7 +9,8 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 root.classList.add('js');
 
 /* ---------- contact details (one place to change them) ---------- */
-const WA='919825079373', MAIL='bhattsound@gmail.com';
+/* India by default; the Australia page sets its own on <body data-wa data-mail> */
+const WA=document.body.dataset.wa||'919825079373', MAIL=document.body.dataset.mail||'bhattsound@gmail.com';
 
 /* ---------- Instagram ----------
    A live feed needs either post links or a feed widget. Paste public post links here, e.g.
@@ -176,50 +177,72 @@ sb.addEventListener('click',()=>{
     renderer.render(scene,cam);})();
 })();
 
-/* ---------- Kathakar slider: moves on its own, and by drag, swipe, buttons or arrow keys ---------- */
+/* ---------- mobile menu: the hamburger opens a list of every section on the page ---------- */
 (function(){
-  const tr=$('#ktrack');if(!tr)return;
-  const originals=$$('.kcard',tr);
-  /* a missing photo shows a clean monogram card instead of a broken image */
-  originals.forEach(c=>{const img=$('img',c);const fail=()=>c.classList.add('nophoto');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail();});
-  /* one copy of the set after the originals makes the loop seamless */
-  originals.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');$$('img',k).forEach(i=>{i.alt='';i.loading='lazy';});tr.appendChild(k);});
-  let paused=0, hover=false, dragging=false, sx=0, sl=0, moved=0;
-  const half=()=>tr.scrollWidth/2;
-  const step=()=>{const c=originals[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||20):300;};
-  const hold=(ms)=>{paused=performance.now()+(ms||3500);};
-  const wrap=()=>{const h=half();if(h<=0)return;if(tr.scrollLeft>=h)tr.scrollLeft-=h;else if(tr.scrollLeft<=0&&!dragging)tr.scrollLeft+=h;};
-  tr.addEventListener('mouseenter',()=>hover=true);tr.addEventListener('mouseleave',()=>{hover=false;});
-  tr.addEventListener('focusin',()=>hold(6000));
-  tr.addEventListener('wheel',()=>hold(),{passive:true});
-  tr.addEventListener('touchstart',()=>hold(5000),{passive:true});
-  tr.addEventListener('scroll',()=>{if(!auto.on)wrap();},{passive:true});
-  /* mouse drag */
-  tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragging=true;moved=0;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag');tr.setPointerCapture(e.pointerId);hold(5000);});
-  tr.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));tr.scrollLeft=sl-dx;wrap();});
-  const end=()=>{if(!dragging)return;dragging=false;tr.classList.remove('drag');hold(4000);};
-  tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end);
-  tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
-  /* buttons and keys */
-  const go=d=>{hold(5000);if(tr.scrollLeft<=4&&d<0)tr.scrollLeft+=half();tr.scrollBy({left:d*step(),behavior:reduce?'auto':'smooth'});};
-  $$('.kbtn[data-dir]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
-  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
-  /* auto-advance: always on (also with the "reduce motion" setting), slows down under the mouse,
-     pauses for a few seconds after a drag, swipe, wheel or button press, and can be paused with the pause button */
-  const auto={on:false};let vis=false,last=0,pos=-1,spd=0,stopped=false;
+  const btn=$('.burger'), menu=$('#mnav'); if(!btn||!menu)return;
+  const root=document.documentElement, isOpen=()=>root.classList.contains('menu-open');
+  const set=open=>{root.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');menu.setAttribute('aria-hidden',!open);
+    if(open){menu.removeAttribute('inert');const f=menu.querySelector('a');if(f)f.focus({preventScroll:true});}else menu.setAttribute('inert','');};
+  btn.addEventListener('click',()=>set(!isOpen()));
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);btn.focus();}});
+  matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches&&isOpen())set(false);});
+})();
+
+/* ---------- Kathakar and artist rows: move on their own, and by drag, swipe, arrows or arrow keys ----------
+   Every .ktrack is one row. data-flow="-1" makes a row travel the other way. Each row has its own arrows
+   (.kbtn[data-dir] inside its .krow); the pause button ([data-kpp]) pauses every row in its section.
+   Rows keep moving with the "reduce motion" setting, slow down under the mouse and pause for a few
+   seconds after a drag, swipe, wheel or arrow press. */
+(function(){
+  const tracks=$$('.ktrack');if(!tracks.length)return;
   const SPEED=.05; /* px per ms, about 50px a second */
-  new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'120px 0px'}).observe(tr);
-  const pp=$('#kpp');
-  if(pp)pp.addEventListener('click',()=>{stopped=!stopped;pp.classList.toggle('paused',stopped);pp.setAttribute('aria-pressed',stopped);pp.setAttribute('aria-label',stopped?'Play auto-scroll':'Pause auto-scroll');if(!stopped)paused=0;});
-  /* a scroll the slider did not make itself (drag, swipe, wheel, buttons) moves the position it continues from */
-  tr.addEventListener('scroll',()=>{if(Math.abs(tr.scrollLeft-pos)>3)pos=tr.scrollLeft;},{passive:true});
-  (function loop(t){requestAnimationFrame(loop);const dt=Math.min(50,t-(last||t));last=t;
-    const want=(vis&&!dragging&&!stopped&&t>paused&&!document.hidden)?(hover?SPEED*.3:SPEED):0;
-    spd+=(want-spd)*Math.min(1,dt/300);if(want===0&&spd<.002)spd=0;
-    auto.on=spd>0;if(!auto.on)return;
-    const h=half();if(pos<0)pos=tr.scrollLeft;
-    pos+=spd*dt;if(h>0&&pos>=h)pos-=h;
-    tr.scrollLeft=pos;})(0);
+  const stops=new Map(); /* section -> {stopped} */
+  const stateOf=sec=>{if(!stops.has(sec))stops.set(sec,{stopped:false});return stops.get(sec);};
+  $$('[data-kpp]').forEach(pp=>{const st=stateOf(pp.closest('section')||document.body);
+    pp.addEventListener('click',()=>{st.stopped=!st.stopped;
+      $$('[data-kpp]',pp.closest('section')||document.body).forEach(b=>{b.classList.toggle('paused',st.stopped);b.setAttribute('aria-pressed',st.stopped);b.setAttribute('aria-label',st.stopped?'Play auto-scroll':'Pause auto-scroll');});
+      if(!st.stopped)st.resumeAt=performance.now();});});
+  tracks.forEach(tr=>{
+    const row=tr.closest('.krow')||tr.parentNode, st=stateOf(tr.closest('section')||document.body);
+    const flow=+(tr.dataset.flow||1)<0?-1:1;
+    const originals=$$('.kcard',tr);
+    /* a missing photo shows a clean monogram card instead of a broken image */
+    originals.forEach(c=>{const img=$('img',c);if(!img)return;const fail=()=>c.classList.add('nophoto');img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth)fail();});
+    /* one copy of the set after the originals makes the loop seamless */
+    originals.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');$$('img',k).forEach(i=>{i.alt='';i.loading='lazy';});tr.appendChild(k);});
+    let paused=0, hover=false, dragging=false, sx=0, sl=0, moved=0, vis=false, last=0, pos=-1, spd=0, on=false, seen=0;
+    const half=()=>tr.scrollWidth/2;
+    const step=()=>{const c=originals[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||20):300;};
+    const hold=ms=>{paused=performance.now()+(ms||3500);};
+    const wrap=()=>{const h=half();if(h<=0)return;if(tr.scrollLeft>=h)tr.scrollLeft-=h;else if(tr.scrollLeft<=0&&!dragging)tr.scrollLeft+=h;};
+    tr.addEventListener('mouseenter',()=>hover=true);tr.addEventListener('mouseleave',()=>{hover=false;});
+    tr.addEventListener('focusin',()=>hold(6000));
+    tr.addEventListener('wheel',()=>hold(),{passive:true});
+    tr.addEventListener('touchstart',()=>hold(5000),{passive:true});
+    tr.addEventListener('scroll',()=>{if(!on)wrap();if(Math.abs(tr.scrollLeft-pos)>3)pos=tr.scrollLeft;},{passive:true});
+    /* mouse drag */
+    tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragging=true;moved=0;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag');tr.setPointerCapture(e.pointerId);hold(5000);});
+    tr.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));tr.scrollLeft=sl-dx;wrap();});
+    const end=()=>{if(!dragging)return;dragging=false;tr.classList.remove('drag');hold(4000);};
+    tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end);
+    tr.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+    /* arrows and keys */
+    const go=d=>{hold(5000);if(tr.scrollLeft<=4&&d<0)tr.scrollLeft+=half();tr.scrollBy({left:d*step(),behavior:reduce?'auto':'smooth'});};
+    $$('.kbtn[data-dir]',row).forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+    /* a row that travels right-to-left starts from the copy, so it has room to move */
+    if(flow<0){const start=()=>{if(half()>0){tr.scrollLeft=half();pos=tr.scrollLeft;}};start();addEventListener('load',start,{once:true});}
+    new IntersectionObserver(e=>vis=e[0].isIntersecting,{rootMargin:'120px 0px'}).observe(tr);
+    (function loop(t){requestAnimationFrame(loop);const dt=Math.min(50,t-(last||t));last=t;
+      if(st.resumeAt&&st.resumeAt!==seen){seen=st.resumeAt;paused=0;}
+      const want=(vis&&!dragging&&!st.stopped&&t>paused&&!document.hidden)?(hover?SPEED*.3:SPEED):0;
+      spd+=(want-spd)*Math.min(1,dt/300);if(want===0&&spd<.002)spd=0;
+      on=spd>0;if(!on)return;
+      const h=half();if(pos<0)pos=tr.scrollLeft;
+      pos+=flow*spd*dt;if(h>0){if(pos>=h)pos-=h;else if(pos<=0)pos+=h;}
+      tr.scrollLeft=pos;})(0);
+  });
 })();
 
 /* ---------- pandal canvas ---------- */
@@ -325,7 +348,7 @@ sb.addEventListener('click',()=>{
   addEventListener('scroll',upd,{passive:true});upd();})();
 
 /* ---------- service cards: optional real photo behind the text (data-photo) ---------- */
-$$('.card[data-photo]').forEach(c=>{const i=new Image();i.onload=()=>{c.style.setProperty('--photo','url("'+c.dataset.photo+'")');c.classList.add('has-photo');};i.src=c.dataset.photo;});
+$$('.card[data-photo]').forEach(c=>{const u=new URL(c.dataset.photo,location.href).href,i=new Image();i.onload=()=>{c.style.setProperty('--photo','url("'+u+'")');c.classList.add('has-photo');};i.src=u;});
 
 /* ---------- gallery: grid, "See more", lightbox ---------- */
 (function(){
@@ -426,7 +449,9 @@ $$('.cp').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.copy;
   try{navigator.clipboard.writeText(v).then(ok,fb);}catch(e){fb();}}));
 
 /* ---------- Australia WhatsApp buttons carry an Australia greeting ---------- */
-$$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Namaste Bhatt Sound, I would like to discuss sound for an event in Australia.'));
+/* WhatsApp greeting: the page can set its own on <body data-wa-msg> */
+const WA_MSG=document.body.dataset.waMsg||'';
+$$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(WA_MSG||'Namaste Bhatt Sound, I would like to discuss sound for an event in Australia.'));
 
 /* ---------- enquiry -> email (primary) or WhatsApp (direct), no backend ---------- */
 (function(){const form=$('#enq');if(!form)return;
@@ -435,9 +460,11 @@ $$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURICompo
   const lbl=id=>{const l=$('label[for="f-'+id+'"]');return l?l.textContent:id;};
   const FIELDS=['name','phone','email','type','date','place','crowd','dur','msg'];
   function text(){const L=['Namaste Bhatt Sound,',intro,''];FIELDS.forEach(k=>{if(F(k))L.push(lbl(k)+': '+F(k));});return L.join('\n');}
+  function waText(){if(!WA_MSG)return text();const L=[WA_MSG,''];FIELDS.forEach(k=>{if(F(k))L.push(lbl(k)+': '+F(k));});return L.join('\n');}
+  const CC=document.body.dataset.mailCc||'';
   function sync(){const any=FIELDS.some(k=>F(k));const t=encodeURIComponent(text());
-    if(goWa)goWa.href='https://wa.me/'+WA+'?text='+(any?t:encodeURIComponent('Namaste Bhatt Sound, '+intro.charAt(0).toLowerCase()+intro.slice(1)));
-    if(goMail)goMail.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj+(F('type')?': '+F('type'):'')+(F('name')?' ('+F('name')+')':''))+'&body='+t;}
+    if(goWa)goWa.href='https://wa.me/'+WA+'?text='+(any?encodeURIComponent(waText()):encodeURIComponent(WA_MSG||('Namaste Bhatt Sound, '+intro.charAt(0).toLowerCase()+intro.slice(1))));
+    if(goMail)goMail.href='mailto:'+MAIL+'?'+(CC?'cc='+encodeURIComponent(CC)+'&':'')+'subject='+encodeURIComponent(subj+(F('type')?': '+F('type'):'')+(F('name')?' ('+F('name')+')':''))+'&body='+t;}
   form.addEventListener('input',()=>{if(err)err.textContent='';sync();});
   form.addEventListener('submit',e=>e.preventDefault());
   if(goMail)goMail.addEventListener('click',e=>{sync();
