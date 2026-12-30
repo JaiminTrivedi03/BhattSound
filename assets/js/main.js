@@ -32,16 +32,21 @@ if(logo)$$('[data-logo]').forEach(el=>el.appendChild(logo.cloneNode(true)));
   setTimeout(()=>{ld.classList.add('done');ready();},DUR+800);
 })();
 
+/* Speed: everything below runs just after the first paint, so the page shows before the heavier set-up work. */
+async function afterPaint(){
+const pause=()=>new Promise(r=>setTimeout(r,0));
 /* ---------- marquee ---------- */
 (function(){const mq=$('#mq');if(!mq)return;
   const items=mq.dataset.items?mq.dataset.items.split('|'):['Katha & Spiritual Discourses','Bhajans','Lok Sangeet','Dayro','Concerts & Live Music','Corporate Events','Public Meetings','Weddings','Fairs & Sports'];
   const span=t=>{const s=document.createElement('span');s.textContent=t;return s;};
   [...items,...items].forEach(t=>mq.appendChild(span(t)));})();
 
+await pause();
 /* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 
+await pause();
 /* ---------- scroll state ---------- */
 const nav=$('#nav'), bar=$('#bar'), hero=$('#top'), story=$('#story'), steps=$$('.step'), hzEl=$('#hz');
 let heroP=0, storyP=0, heroVisible=true, storyVisible=false;
@@ -59,6 +64,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 if(hero)new IntersectionObserver(e=>heroVisible=e[0].isIntersecting).observe(hero);
 if(story)new IntersectionObserver(e=>storyVisible=e[0].isIntersecting).observe(story);
 
+await pause();
 /* ---------- drone (starts only from the button) ---------- */
 let ac=null, master=null, sndOn=false;
 (function(){const sb=$('#sndbtn');if(!sb)return;
@@ -77,8 +83,11 @@ sb.addEventListener('click',()=>{
   }catch(e){$('#sndlbl').textContent='Sound unavailable';}
 });})();
 
-/* ---------- cymatic plate (three.js) ---------- */
-(function(){
+await pause();
+/* ---------- cymatic plate (three.js) ----------
+   For speed, three.js is not loaded with the page. On wide screens a still frame of the plate (img/hero-plate-d.webp) shows
+   at once; the live plate loads on the visitor's first scroll, touch, mouse move or key press and fades in over it. */
+function plateInit(){
   const cv=$('#plate');if(!cv||!window.THREE)return;
   let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});}catch(e){return;}
   const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,.1,30), G=new THREE.Group();scene.add(G);
@@ -174,9 +183,18 @@ sb.addEventListener('click',()=>{
     const orb=reduce?0:t*.09;
     cam.position.set(Math.sin(orb)*.4+mx*.6,-2.2+my*.35,1.8-heroP*.55+Math.sin(orb*1.7)*.08);cam.lookAt(G.position.x*.22,.14,0);
     G.rotation.z=(reduce?0:t*.035)+heroP*.9;
-    renderer.render(scene,cam);})();
-})();
+    renderer.render(scene,cam);
+    if(!loop.shown){loop.shown=1;if(hero)hero.classList.add('plate-live');}})();
+}
+(function(){const cv=$('#plate');if(!cv||reduce)return;
+  const EV=['pointermove','pointerdown','touchstart','wheel','scroll','keydown'], opt={passive:true};let go=false;
+  function start(){if(go)return;go=true;EV.forEach(e=>removeEventListener(e,start,opt));
+    if(window.THREE){plateInit();return;}
+    const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.async=true;
+    sc.onload=plateInit;document.head.appendChild(sc);}
+  EV.forEach(e=>addEventListener(e,start,opt));})();
 
+await pause();
 /* ---------- mobile menu: the hamburger opens a list of every section on the page ---------- */
 (function(){
   const btn=$('.burger'), menu=$('#mnav'); if(!btn||!menu)return;
@@ -189,6 +207,7 @@ sb.addEventListener('click',()=>{
   matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches&&isOpen())set(false);});
 })();
 
+await pause();
 /* ---------- Kathakar and artist rows: move on their own, and by drag, swipe, arrows or arrow keys ----------
    Every .ktrack is one row. data-flow="-1" makes a row travel the other way. Each row has its own arrows
    (.kbtn[data-dir] inside its .krow); the pause button ([data-kpp]) pauses every row in its section.
@@ -203,7 +222,7 @@ sb.addEventListener('click',()=>{
     pp.addEventListener('click',()=>{st.stopped=!st.stopped;
       $$('[data-kpp]',pp.closest('section')||document.body).forEach(b=>{b.classList.toggle('paused',st.stopped);b.setAttribute('aria-pressed',st.stopped);b.setAttribute('aria-label',st.stopped?'Play auto-scroll':'Pause auto-scroll');});
       if(!st.stopped)st.resumeAt=performance.now();});});
-  tracks.forEach(tr=>{
+  tracks.forEach((tr,ti)=>setTimeout(()=>{ /* one row per task, so set-up never blocks the page for long */
     const row=tr.closest('.krow')||tr.parentNode, st=stateOf(tr.closest('section')||document.body);
     const flow=+(tr.dataset.flow||1)<0?-1:1;
     const originals=$$('.kcard',tr);
@@ -242,9 +261,10 @@ sb.addEventListener('click',()=>{
       const h=half();if(pos<0)pos=tr.scrollLeft;
       pos+=flow*spd*dt;if(h>0){if(pos>=h)pos-=h;else if(pos<=0)pos+=h;}
       tr.scrollLeft=pos;})(0);
-  });
+  },ti*20));
 })();
 
+await pause();
 /* ---------- pandal canvas ---------- */
 (function(){
   const cv=$('#pandal');if(!cv)return;const ctx=cv.getContext('2d');let W=0,H=0,dots=[],notes=[],petals=[];
@@ -337,19 +357,26 @@ sb.addEventListener('click',()=>{
   })();
 })();
 
+await pause();
 /* ---------- footer wordmark always fits its column ---------- */
 (function(){const b=$('#big');if(!b)return;
   function fitBig(){const sp=b.firstElementChild;b.style.fontSize='100px';const w=sp.getBoundingClientRect().width;if(w>0)b.style.fontSize=Math.min(240,(b.clientWidth-4)/w*100)+'px';}
   fitBig();addEventListener('resize',fitBig);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBig);setTimeout(fitBig,1500);})();
 
+await pause();
 /* ---------- parallax audience band ---------- */
 (function(){const band=$('#band'),bi=$('#bandimg');if(!band||!bi||reduce)return;
   const upd=()=>{const b=band.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight){const k=(b.top+b.height/2-innerHeight/2)/innerHeight;bi.style.transform='translate3d(0,'+(-k*11)+'%,0) scale(1.04)';}};
   addEventListener('scroll',upd,{passive:true});upd();})();
 
+await pause();
 /* ---------- service cards: optional real photo behind the text (data-photo) ---------- */
-$$('.card[data-photo]').forEach(c=>{const u=new URL(c.dataset.photo,location.href).href,i=new Image();i.onload=()=>{c.style.setProperty('--photo','url("'+u+'")');c.classList.add('has-photo');};i.src=u;});
+const near=(els,fn,m)=>{if(!('IntersectionObserver' in window)){els.forEach(fn);return;}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);fn(e.target);}}),{rootMargin:m||'600px 0px'});els.forEach(el=>o.observe(el));};
+near($$('.card[data-photo]'),c=>{const u=new URL(c.dataset.photo,location.href).href,i=new Image();i.onload=()=>{c.style.setProperty('--photo','url("'+u+'")');c.classList.add('has-photo');};i.src=u;});
+near($$('#band'),b=>b.classList.add('near'));
+near($$('video[data-poster]'),v=>{v.poster=v.dataset.poster;});
 
+await pause();
 /* ---------- gallery: grid, "See more", lightbox ---------- */
 (function(){
   const grid=$('#ggrid');if(!grid)return;
@@ -375,6 +402,7 @@ $$('.card[data-photo]').forEach(c=>{const u=new URL(c.dataset.photo,location.hre
   lb.addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1));tx0=null;});
 })();
 
+await pause();
 /* ---------- testimonial videos: one plays at a time ---------- */
 (function(){const vids=$$('.vcard video');if(!vids.length)return;
   vids.forEach(v=>{const card=v.closest('.vcard'),btn=$('.vplay',card);
@@ -383,14 +411,19 @@ $$('.card[data-photo]').forEach(c=>{const u=new URL(c.dataset.photo,location.hre
     v.addEventListener('pause',()=>card.classList.remove('playing'));
     v.addEventListener('ended',()=>card.classList.remove('playing'));});})();
 
+await pause();
 /* ---------- dotted world map (static) ---------- */
-(function(){const svg=$('#mapsvg');if(!svg)return;const D=window.BS_WORLD_DOTS||'';
+/* the dot data (world-dots.js) loads only when the map is close to the screen */
+(function(){const svg=$('#mapsvg');if(!svg)return;
+near([svg],()=>{if(window.BS_WORLD_DOTS){draw();return;}const sc=document.createElement('script');sc.src=new URL('assets/js/world-dots.js',document.baseURI).href;sc.onload=draw;document.head.appendChild(sc);},'900px 0px');
+function draw(){const D=window.BS_WORLD_DOTS||'';
   const P=(la,lo)=>[(lo+168)/2*10,(78-la)/2*10];
   let h='';D.split(';').forEach(t=>{if(!t)return;const a=t.split(','),x=(+a[0])*5,y=(+a[1])*10,k=a[2]||'';h+='<circle class="d'+(k?(k==='in'?' k hqk':' k'):'')+'" cx="'+x+'" cy="'+y+'" r="3.4"/>';});
   const hq=P(22.3,70.8);[[51.5,-0.1],[-33.9,151.2],[40.7,-74.0],[-1.3,36.8]].forEach(([la,lo])=>{const p=P(la,lo),mx=(hq[0]+p[0])/2,my=Math.min(hq[1],p[1])-Math.abs(hq[0]-p[0])*.22;h+='<path class="arc" d="M'+hq[0]+' '+hq[1]+' Q'+mx+' '+my+' '+p[0]+' '+p[1]+'"/>';});
   svg.innerHTML=h;
-  $$('.pin').forEach(p=>{p.style.setProperty('--px',p.style.getPropertyValue('--x'));p.style.setProperty('--py',p.style.getPropertyValue('--y'));});})();
+  $$('.pin').forEach(p=>{p.style.setProperty('--px',p.style.getPropertyValue('--x'));p.style.setProperty('--py',p.style.getPropertyValue('--y'));});}})();
 
+await pause();
 /* ---------- dotted Australia map with city pins ---------- */
 (function(){const svg=$('#ausvg');if(!svg)return;const D=window.BS_AU_DOTS||'';
   const X=lo=>(lo-112)*14, Y=la=>(-9.5-la)*16;   /* same projection the dots were generated with */
@@ -404,6 +437,7 @@ $$('.card[data-photo]').forEach(c=>{const u=new URL(c.dataset.photo,location.hre
   pins.forEach(p=>{const x=X(+p.dataset.lon),y=Y(+p.dataset.lat);h+='<path class="arc" d="M-10 -10 Q'+(x*.45)+' '+(y*.15-60)+' '+x+' '+y+'"/>';});
   svg.innerHTML=h;})();
 
+await pause();
 /* ---------- Instagram: the latest posts load by themselves ----------
    Reads the JSON feed named in data-feed on #instagram: instagram/feed.json (written by the GitHub Action),
    a Behold JSON feed URL, or raw Instagram API output. Each tile opens the post on Instagram.
@@ -442,17 +476,20 @@ $$('.card[data-photo]').forEach(c=>{const u=new URL(c.dataset.photo,location.hre
     .catch(()=>{clearTimeout(sk);clear();});
 })();
 
+await pause();
 /* ---------- copy buttons ---------- */
 $$('.cp').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.copy;
   const ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500);};
   const fb=()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';};
   try{navigator.clipboard.writeText(v).then(ok,fb);}catch(e){fb();}}));
 
+await pause();
 /* ---------- Australia WhatsApp buttons carry an Australia greeting ---------- */
 /* WhatsApp greeting: the page can set its own on <body data-wa-msg> */
 const WA_MSG=document.body.dataset.waMsg||'';
 $$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(WA_MSG||'Namaste Bhatt Sound, I would like to discuss sound for an event in Australia.'));
 
+await pause();
 /* ---------- enquiry -> email (primary) or WhatsApp (direct), no backend ---------- */
 (function(){const form=$('#enq');if(!form)return;
   const F=id=>{const el=$('#f-'+id);return el?el.value.trim():'';}, goWa=$('#go-wa'), goMail=$('#go-mail'), err=$('#err');
@@ -471,6 +508,8 @@ $$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURICompo
     if(!F('name')||!F('phone')){e.preventDefault();if(err)err.textContent='Please add your name and phone number so we can get back to you.';$(F('name')?'#f-phone':'#f-name').focus();}});
   if(goWa)goWa.addEventListener('click',sync);
   sync();})();
+}
+if(document.hidden)setTimeout(afterPaint,0);else requestAnimationFrame(()=>setTimeout(afterPaint,0));
 })();
 
 /* ---------- enquiry tracking for Google Analytics 4 ----------

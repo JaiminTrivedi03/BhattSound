@@ -112,6 +112,11 @@ jobs:
             echo "Branch $PREVIEW_BRANCH not found, no preview"
           fi
 
+      - name: Optimise for speed (minify, inline the CSS and the heading font)
+        run: |
+          npm ci --prefix scripts --no-audit --no-fund --loglevel=error
+          node scripts/build.mjs _site
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
@@ -121,3 +126,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # IndexNow tells Bing (and so DuckDuckGo, Yahoo, Ecosia), Yandex, Seznam and Naver that the pages changed.
+      # Google does not use IndexNow; it reads sitemap.xml once the site is verified in Search Console.
+      - name: Notify search engines (IndexNow)
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          KEY=$(ls _site | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
+          if [ -z "$KEY" ]; then echo "No IndexNow key file"; exit 0; fi
+          sleep 60
+          curl -s -o /dev/null -w "IndexNow answered %{http_code}\n" -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"bhattsound.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://bhattsound.com/$KEY.txt\",\"urlList\":[\"https://bhattsound.com/\",\"https://bhattsound.com/australia/\",\"https://bhattsound.com/llms.txt\"]}" \
+            https://api.indexnow.org/indexnow
