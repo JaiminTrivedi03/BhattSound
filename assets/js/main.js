@@ -472,3 +472,31 @@ $$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURICompo
   if(goWa)goWa.addEventListener('click',sync);
   sync();})();
 })();
+
+/* ---------- Google Analytics 4 + enquiry tracking ----------
+   Loads only when <script>window.BS_GA_ID="G-…"</script> in the page head is filled in.
+   Visitors in the UK and EEA are counted without analytics cookies (Consent Mode), since the site has no cookie banner.
+   Events: contact_click (whatsapp / phone / email), generate_lead (enquiry form sent by WhatsApp or email),
+   social_click, testimonial_play, australia_click. Mark generate_lead as a key event in GA4. */
+(function(){
+  const ID=(window.BS_GA_ID||'').trim(); if(!/^G-[A-Z0-9]+$/i.test(ID))return;
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
+  const EEA=['GB','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','CH'];
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+  gtag('consent','default',{analytics_storage:'denied',region:EEA});
+  gtag('js',new Date()); gtag('config',ID);
+  const s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID); document.head.appendChild(s);
+  const site=location.pathname.indexOf('/australia')>-1?'australia':'india';
+  const ev=(n,p)=>{if(window.gtag)gtag('event',n,Object.assign({site:site},p||{}));};
+  const where=el=>{const sec=el.closest('section[id],header,footer,#mnav');return sec?(sec.id||sec.tagName.toLowerCase()):'page';};
+  const val=id=>{const el=document.getElementById('f-'+id);return el?el.value.trim():'';};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
+    if(a.id==='go-wa'){ev('generate_lead',{method:'whatsapp',event_type:val('type')});return;}
+    if(a.id==='go-mail'){if(val('name')&&val('phone'))ev('generate_lead',{method:'email',event_type:val('type')});return;}
+    if(/^https:\/\/wa\.me\//.test(h))ev('contact_click',{method:'whatsapp',location:where(a)});
+    else if(/^tel:/.test(h))ev('contact_click',{method:'phone',location:where(a)});
+    else if(/^mailto:/.test(h))ev('contact_click',{method:'email',location:where(a)});
+    else if(/instagram\.com|facebook\.com/.test(h))ev('social_click',{network:/instagram/.test(h)?'instagram':'facebook',location:where(a)});
+    else if(site==='india'&&/(^|\/)australia\/?(#.*)?$/.test(h))ev('australia_click',{location:where(a)});},{capture:true});
+  document.querySelectorAll('.vcard video').forEach((v,i)=>v.addEventListener('play',()=>{if(!v.dataset.tracked){v.dataset.tracked=1;ev('testimonial_play',{video:i+1});}}));
+})();
