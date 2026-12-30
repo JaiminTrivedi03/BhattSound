@@ -177,6 +177,18 @@ sb.addEventListener('click',()=>{
     renderer.render(scene,cam);})();
 })();
 
+/* ---------- mobile menu: the hamburger opens a list of every section on the page ---------- */
+(function(){
+  const btn=$('.burger'), menu=$('#mnav'); if(!btn||!menu)return;
+  const root=document.documentElement, isOpen=()=>root.classList.contains('menu-open');
+  const set=open=>{root.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open);btn.setAttribute('aria-label',open?'Close menu':'Open menu');menu.setAttribute('aria-hidden',!open);
+    if(open){menu.removeAttribute('inert');const f=menu.querySelector('a');if(f)f.focus({preventScroll:true});}else menu.setAttribute('inert','');};
+  btn.addEventListener('click',()=>set(!isOpen()));
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);btn.focus();}});
+  matchMedia('(min-width:941px)').addEventListener('change',e=>{if(e.matches&&isOpen())set(false);});
+})();
+
 /* ---------- Kathakar and artist rows: move on their own, and by drag, swipe, arrows or arrow keys ----------
    Every .ktrack is one row. data-flow="-1" makes a row travel the other way. Each row has its own arrows
    (.kbtn[data-dir] inside its .krow); the pause button ([data-kpp]) pauses every row in its section.
