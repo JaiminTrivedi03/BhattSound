@@ -874,5 +874,7 @@ a.pin span{cursor:pointer}
 .menu-open .nav{background:#fff;border-bottom:1px solid var(--line)}
 @media(min-width:941px){.mnav{display:none}}
 @media (prefers-reduced-motion:reduce){.mnav,.burger span{transition:none}}
+/* Rent Sound Equipment: lighter shading so the mics and faders stay clear, dark only behind the text */
+.card.au-rent.has-photo{background:linear-gradient(90deg,rgba(23,11,14,.86) 0%,rgba(23,11,14,.6) 34%,rgba(23,11,14,.12) 66%,rgba(23,11,14,0) 100%),var(--photo) center 45%/cover!important}
+@media(max-width:600px){.card.au-rent{display:flex;flex-direction:column;justify-content:flex-end}.card.au-rent.has-photo{min-height:420px;background:linear-gradient(180deg,rgba(23,11,14,.05) 0%,rgba(23,11,14,.35) 45%,rgba(23,11,14,.88) 100%),var(--photo) 40% center/cover!important}}
 
-.card.au-rent.has-photo{background-position:center,center 30%!important}
