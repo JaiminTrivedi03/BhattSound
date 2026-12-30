@@ -473,21 +473,15 @@ $$('[data-wa-au]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURICompo
   sync();})();
 })();
 
-/* ---------- Google Analytics 4 + enquiry tracking ----------
-   Loads only when <script>window.BS_GA_ID="G-…"</script> in the page head is filled in.
-   Visitors in the UK and EEA are counted without analytics cookies (Consent Mode), since the site has no cookie banner.
-   Events: contact_click (whatsapp / phone / email), generate_lead (enquiry form sent by WhatsApp or email),
+/* ---------- enquiry tracking for Google Analytics 4 ----------
+   The Google tag (Tag Manager container GTM-TCQB4444 -> GA4 G-GMW1ZFCG3D) is installed in each page's <head>;
+   page views, scrolls and outbound clicks come from it. This adds the enquiry events:
+   contact_click (whatsapp / phone / email), generate_lead (enquiry form sent by WhatsApp or email),
    social_click, testimonial_play, australia_click. Mark generate_lead as a key event in GA4. */
 (function(){
-  const ID=(window.BS_GA_ID||'').trim(); if(!/^G-[A-Z0-9]+$/i.test(ID))return;
-  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
-  const EEA=['GB','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','CH'];
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
-  gtag('consent','default',{analytics_storage:'denied',region:EEA});
-  gtag('js',new Date()); gtag('config',ID);
-  const s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ID); document.head.appendChild(s);
+  if(typeof window.gtag!=='function')return;
   const site=location.pathname.indexOf('/australia')>-1?'australia':'india';
-  const ev=(n,p)=>{if(window.gtag)gtag('event',n,Object.assign({site:site},p||{}));};
+  const ev=(n,p)=>{gtag('event',n,Object.assign({site:site},p||{}));};
   const where=el=>{const sec=el.closest('section[id],header,footer,#mnav');return sec?(sec.id||sec.tagName.toLowerCase()):'page';};
   const val=id=>{const el=document.getElementById('f-'+id);return el?el.value.trim():'';};
   document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
