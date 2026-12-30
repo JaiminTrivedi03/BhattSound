@@ -123,6 +123,10 @@ jobs:
         with:
           path: _site
 
+      # GitHub sometimes needs a moment before a just-uploaded artifact can be found by deploy-pages
+      - name: Wait for the upload to register
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
@@ -130,7 +134,7 @@ jobs:
       # IndexNow tells Bing (and so DuckDuckGo, Yahoo, Ecosia), Yandex, Seznam and Naver that the pages changed.
       # Google does not use IndexNow; it reads sitemap.xml once the site is verified in Search Console.
       - name: Notify search engines (IndexNow)
-        if: github.event_name == 'push'
+        if: github.event_name != 'schedule'
         continue-on-error: true
         run: |
           KEY=$(ls _site | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
