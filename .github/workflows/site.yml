@@ -105,6 +105,8 @@ jobs:
             mkdir -p _site/preview
             git archive FETCH_HEAD -- . ':!.github' ':!scripts' ':!README.md' ':!.gitignore' ':!CNAME' ':!robots.txt' ':!sitemap.xml' | tar -x -C _site/preview
             find _site/preview -name '*.html' -exec sed -i 's#<head>#<head>\n<meta name="robots" content="noindex, nofollow">#' {} +
+            # keep preview visits out of Google Analytics
+            find _site/preview -name '*.html' -exec sed -i '/<!-- Google tag start/,/<!-- Google tag end -->/d' {} +
             echo "Preview of $PREVIEW_BRANCH added at /preview/"
           else
             echo "Branch $PREVIEW_BRANCH not found, no preview"
