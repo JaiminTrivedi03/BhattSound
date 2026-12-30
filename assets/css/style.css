@@ -888,3 +888,9 @@ a.pin span{cursor:pointer}
 .about-rings{top:clamp(115px,12vw,165px)}
 .about-h{font-size:clamp(1.8rem,3.4vw,3.1rem)!important;max-width:none!important;line-height:1.06}
 @media(max-width:600px){.about-h{font-size:clamp(1.7rem,7.4vw,2.1rem)!important}}
+/* footer credits */
+footer .credits{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:.84rem;color:var(--muted)}
+footer .credits i{font-style:normal;opacity:.55}
+footer .credits a{color:var(--ink-2);text-decoration:underline;text-decoration-color:rgba(23,11,14,.25);text-underline-offset:3px;transition:color .25s,text-decoration-color .25s}
+footer .credits a:hover{color:var(--red);text-decoration-color:currentColor}
+@media(max-width:600px){footer .credits{display:grid;gap:6px}footer .credits i{display:none}}
